@@ -477,6 +477,16 @@ export default function BlockchainScene() {
     function resize() {
       vw = window.innerWidth; vh = window.innerHeight;
       narrow = vw < 900;
+      /* the scene is a faint decorative layer on mobile (see #gl opacity in
+         globals.css) — there's no visual reason to render it at full DPI there,
+         so cap it to save GPU/battery on phones */
+      if (!lowQ) {
+        var targetPR = narrow ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+        if (renderer.getPixelRatio() !== targetPR) {
+          renderer.setPixelRatio(targetPR);
+          starMat.uniforms.uPR.value = targetPR;
+        }
+      }
       renderer.setSize(vw, vh, false);
       camera.aspect = vw / vh;
       camera.updateProjectionMatrix();

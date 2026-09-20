@@ -164,7 +164,7 @@ h2{margin:14px 0 0;font-size:clamp(40px,5.2vw,72px);line-height:1}
   .hero{min-height:100svh}
   .rail{display:none}
   .links a:not(.join){display:none}
-  #gl{opacity:.3}
+  #gl{opacity:.14}
   .hero .lead{max-width:none}
   .team{grid-template-columns:1fr}
   .pr div{grid-template-columns:90px minmax(0,1fr)}
