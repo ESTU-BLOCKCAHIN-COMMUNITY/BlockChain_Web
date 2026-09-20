@@ -96,6 +96,13 @@ h2{margin:14px 0 0;font-size:clamp(40px,5.2vw,72px);line-height:1}
 .row h3{margin:0;font-family:'Archivo',sans-serif;font-weight:800;font-stretch:112%;font-size:clamp(26px,3vw,38px);line-height:1.05;letter-spacing:-.02em}
 .row p{margin:8px 0 0;color:var(--muted)}
 
+/* HACKATHON GALLERY */
+.gallery{margin:20px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.gallery-item{aspect-ratio:4/3;overflow:hidden;border-radius:8px;border:1px solid var(--line);background:var(--card)}
+.gallery-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.gallery-item:hover img{transform:scale(1.06)}
+@media (max-width:899px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 /* EVENTS */
 .chain{margin-top:40px}
 .ev{background:var(--card);border:2px solid var(--on-ground);padding:24px 26px;display:flex;flex-direction:column;gap:14px}
