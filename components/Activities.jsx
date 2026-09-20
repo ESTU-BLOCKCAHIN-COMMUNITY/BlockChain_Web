@@ -1,4 +1,5 @@
 import { getGalleryItems } from '../lib/content';
+import GalleryVideo from './GalleryVideo';
 
 const ITEMS = [
   {
@@ -11,6 +12,7 @@ const ITEMS = [
     title: 'Hackathon',
     desc: 'Takım kurup kısa sürede çalışan bir prototip çıkardığımız üretim odaklı etkinlikler.',
     gallery: 'hackathon',
+    featured: true,
   },
   {
     n: '#03',
@@ -33,19 +35,13 @@ async function Gallery({ activityKey }) {
       {items.map((item) =>
         item.media_type === 'video' ? (
           <div className="gallery-item gallery-video" key={item.id}>
-            <video
-              src={item.src}
-              poster={item.poster_src || undefined}
-              autoPlay
-              muted
-              loop
-              playsInline
-              aria-label={item.alt}
-            />
+            <GalleryVideo src={item.src} poster={item.poster_src} alt={item.alt} />
+            <span className="gallery-cap">{item.alt}</span>
           </div>
         ) : (
           <div className="gallery-item" key={item.id}>
             <img src={item.src} alt={item.alt} loading="lazy" />
+            <span className="gallery-cap">{item.alt}</span>
           </div>
         )
       )}
@@ -62,10 +58,13 @@ export default function Activities() {
           <h2 className="disp">Kulüpte ne yapıyoruz?</h2>
           <div className="rows">
             {ITEMS.map((item) => (
-              <div className="row" key={item.n}>
+              <div className={item.featured ? 'row row-featured' : 'row'} key={item.n}>
                 <span className="n">{item.n}</span>
                 <div>
-                  <h3>{item.title}</h3>
+                  <h3>
+                    {item.title}
+                    {item.featured && <span className="chip-featured">Öne çıkan</span>}
+                  </h3>
                   <p>{item.desc}</p>
                   {item.gallery && <Gallery activityKey={item.gallery} />}
                 </div>
