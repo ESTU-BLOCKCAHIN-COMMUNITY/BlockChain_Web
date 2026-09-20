@@ -36,6 +36,17 @@ const HACKATHON_PHOTOS = [
 function HackathonGallery() {
   return (
     <div className="gallery" aria-label="Hackathon etkinliklerinden kareler">
+      <div className="gallery-item gallery-video">
+        <video
+          src="/videos/hackathon-recap.mp4"
+          poster="/videos/hackathon-recap-poster.jpg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          aria-label="Hackathon etkinliğinden kısa video"
+        />
+      </div>
       {HACKATHON_PHOTOS.map((p) => (
         <div className="gallery-item" key={p.src}>
           <img src={p.src} alt={p.alt} loading="lazy" />
