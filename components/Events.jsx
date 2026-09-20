@@ -1,3 +1,6 @@
+import { Fragment } from 'react';
+import { getEvents } from '../lib/content';
+
 function ChainLink() {
   return (
     <div className="vl" aria-hidden="true">
@@ -9,23 +12,30 @@ function ChainLink() {
   );
 }
 
-function EventCard({ next }) {
+function formatDate(d) {
+  if (!d) return '[Tarih]';
+  return new Date(d).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+function EventCard({ event }) {
   return (
-    <div className={next ? 'ev next' : 'ev'}>
+    <div className={event.is_next ? 'ev next' : 'ev'}>
       <div className="top">
-        <span>BLOK #[no]</span>
-        <span>[Tarih]</span>
+        <span>BLOK #{event.block_no}</span>
+        <span>{formatDate(event.event_date)}</span>
       </div>
       <div>
-        <h3>[Etkinlik adı]</h3>
-        <p>[Tür · Konum]</p>
+        <h3>{event.title}</h3>
+        <p>{event.event_type} · {event.location}</p>
       </div>
       <a className="more" href="#katil">Detaylar →</a>
     </div>
   );
 }
 
-export default function Events() {
+export default async function Events() {
+  const events = await getEvents();
+
   return (
     <section id="etkinlikler" className="sec sec-ground" data-scene="ground">
       <div className="wrap">
@@ -33,11 +43,12 @@ export default function Events() {
           <p className="label">// 02 etkinlikler</p>
           <h2 className="disp">Yaklaşan bloklar.</h2>
           <div className="chain">
-            <EventCard next />
-            <ChainLink />
-            <EventCard />
-            <ChainLink />
-            <EventCard />
+            {events.map((event, i) => (
+              <Fragment key={event.id}>
+                {i > 0 && <ChainLink />}
+                <EventCard event={event} />
+              </Fragment>
+            ))}
           </div>
         </div>
       </div>

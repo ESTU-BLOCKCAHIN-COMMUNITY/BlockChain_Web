@@ -1,0 +1,34 @@
+-- ESTÜ BlockChain website schema.
+-- Run once against DATABASE_URL, e.g.: psql "$DATABASE_URL" -f lib/schema.sql
+
+CREATE TABLE IF NOT EXISTS team_members (
+  id SERIAL PRIMARY KEY,
+  name TEXT,
+  role TEXT NOT NULL,
+  photo_url TEXT,
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS events (
+  id SERIAL PRIMARY KEY,
+  block_no TEXT NOT NULL,
+  title TEXT NOT NULL,
+  event_type TEXT NOT NULL,
+  location TEXT NOT NULL,
+  event_date DATE,
+  is_next BOOLEAN NOT NULL DEFAULT false,
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS gallery_items (
+  id SERIAL PRIMARY KEY,
+  activity_key TEXT NOT NULL DEFAULT 'hackathon',
+  media_type TEXT NOT NULL CHECK (media_type IN ('image', 'video')),
+  src TEXT NOT NULL,
+  poster_src TEXT,
+  alt TEXT NOT NULL DEFAULT '',
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);

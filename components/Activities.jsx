@@ -1,3 +1,5 @@
+import { getGalleryItems } from '../lib/content';
+
 const ITEMS = [
   {
     n: '#01',
@@ -8,7 +10,7 @@ const ITEMS = [
     n: '#02',
     title: 'Hackathon',
     desc: 'Takım kurup kısa sürede çalışan bir prototip çıkardığımız üretim odaklı etkinlikler.',
-    gallery: true,
+    gallery: 'hackathon',
   },
   {
     n: '#03',
@@ -22,36 +24,31 @@ const ITEMS = [
   },
 ];
 
-const HACKATHON_PHOTOS = [
-  { src: '/images/hackathon/hackathon-01.jpg', alt: 'Ekip üyeleri hackathon molasında' },
-  { src: '/images/hackathon/hackathon-02.jpg', alt: 'Avalanche Builder Hub etkinliğinde topluluk fotoğrafı' },
-  { src: '/images/hackathon/hackathon-03.jpg', alt: 'ESTÜ BlockChain ve Avalanche Developer Academy katılımcıları' },
-  { src: '/images/hackathon/hackathon-04.jpg', alt: 'CertChain proje fikri üzerinde çalışan takım' },
-  { src: '/images/hackathon/hackathon-05.jpg', alt: 'Takım arkadaşlarıyla ideation oturumu' },
-  { src: '/images/hackathon/hackathon-06.jpg', alt: 'Proje geliştirme sırasında laptop başında çalışma' },
-  { src: '/images/hackathon/hackathon-07.jpg', alt: 'HealthChain AI proje sunumu' },
-  { src: '/images/hackathon/hackathon-08.jpg', alt: 'Avalanche sunumunu dinleyen katılımcılar' },
-];
+async function Gallery({ activityKey }) {
+  const items = await getGalleryItems(activityKey);
+  if (!items.length) return null;
 
-function HackathonGallery() {
   return (
-    <div className="gallery" aria-label="Hackathon etkinliklerinden kareler">
-      <div className="gallery-item gallery-video">
-        <video
-          src="/videos/hackathon-recap.mp4"
-          poster="/videos/hackathon-recap-poster.jpg"
-          autoPlay
-          muted
-          loop
-          playsInline
-          aria-label="Hackathon etkinliğinden kısa video"
-        />
-      </div>
-      {HACKATHON_PHOTOS.map((p) => (
-        <div className="gallery-item" key={p.src}>
-          <img src={p.src} alt={p.alt} loading="lazy" />
-        </div>
-      ))}
+    <div className="gallery" aria-label={`${activityKey} etkinliklerinden kareler`}>
+      {items.map((item) =>
+        item.media_type === 'video' ? (
+          <div className="gallery-item gallery-video" key={item.id}>
+            <video
+              src={item.src}
+              poster={item.poster_src || undefined}
+              autoPlay
+              muted
+              loop
+              playsInline
+              aria-label={item.alt}
+            />
+          </div>
+        ) : (
+          <div className="gallery-item" key={item.id}>
+            <img src={item.src} alt={item.alt} loading="lazy" />
+          </div>
+        )
+      )}
     </div>
   );
 }
@@ -70,7 +67,7 @@ export default function Activities() {
                 <div>
                   <h3>{item.title}</h3>
                   <p>{item.desc}</p>
-                  {item.gallery && <HackathonGallery />}
+                  {item.gallery && <Gallery activityKey={item.gallery} />}
                 </div>
               </div>
             ))}

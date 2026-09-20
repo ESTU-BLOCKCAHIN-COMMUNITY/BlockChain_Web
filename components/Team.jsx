@@ -1,11 +1,8 @@
-const MEMBERS = [
-  { role: 'Kulüp Başkanı' },
-  { role: 'Başkan Yardımcısı' },
-  { role: '[Görev]' },
-  { role: 'Akademik Danışman', name: '[Unvan Ad Soyad]' },
-];
+import { getTeamMembers } from '../lib/content';
 
-export default function Team() {
+export default async function Team() {
+  const members = await getTeamMembers();
+
   return (
     <section id="ekip" className="sec sec-ground2" data-scene="ground">
       <div className="wrap">
@@ -13,9 +10,11 @@ export default function Team() {
           <p className="label">// 03 ekip</p>
           <h2 className="disp">Zinciri taşıyanlar.</h2>
           <div className="team">
-            {MEMBERS.map((m, i) => (
-              <div key={i}>
-                <div className="ph">[Fotoğraf]</div>
+            {members.map((m) => (
+              <div key={m.id}>
+                <div className="ph">
+                  {m.photo_url ? <img src={m.photo_url} alt={m.name || m.role} /> : '[Fotoğraf]'}
+                </div>
                 <b>{m.name || '[Ad Soyad]'}</b>
                 <span>{m.role}</span>
               </div>

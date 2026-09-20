@@ -9,6 +9,8 @@ import Team from '../components/Team';
 import Join from '../components/Join';
 import Footer from '../components/Footer';
 
+export const dynamic = 'force-dynamic';
+
 export default function Home() {
   return (
     <>
