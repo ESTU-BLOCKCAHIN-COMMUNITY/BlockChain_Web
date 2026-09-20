@@ -1,0 +1,65 @@
+-- ESTÜ BlockChain: şema + başlangıç içeriği (Neon SQL Editor'e yapıştırıp
+-- tek seferde çalıştırın: https://console.neon.tech -> ilgili proje -> SQL Editor)
+
+CREATE TABLE IF NOT EXISTS team_members (
+  id SERIAL PRIMARY KEY,
+  name TEXT,
+  role TEXT NOT NULL,
+  photo_url TEXT,
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS events (
+  id SERIAL PRIMARY KEY,
+  block_no TEXT NOT NULL,
+  title TEXT NOT NULL,
+  event_type TEXT NOT NULL,
+  location TEXT NOT NULL,
+  event_date DATE,
+  is_next BOOLEAN NOT NULL DEFAULT false,
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS gallery_items (
+  id SERIAL PRIMARY KEY,
+  activity_key TEXT NOT NULL DEFAULT 'hackathon',
+  media_type TEXT NOT NULL CHECK (media_type IN ('image', 'video')),
+  src TEXT NOT NULL,
+  poster_src TEXT,
+  alt TEXT NOT NULL DEFAULT '',
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+INSERT INTO team_members (name, role, sort_order)
+SELECT * FROM (VALUES
+  (NULL, 'Kulüp Başkanı', 1),
+  (NULL, 'Başkan Yardımcısı', 2),
+  (NULL, '[Görev]', 3),
+  ('[Unvan Ad Soyad]', 'Akademik Danışman', 4)
+) AS v(name, role, sort_order)
+WHERE NOT EXISTS (SELECT 1 FROM team_members);
+
+INSERT INTO events (block_no, title, event_type, location, is_next, sort_order)
+SELECT * FROM (VALUES
+  ('[no]', '[Etkinlik adı]', '[Tür]', '[Konum]', true, 1),
+  ('[no]', '[Etkinlik adı]', '[Tür]', '[Konum]', false, 2),
+  ('[no]', '[Etkinlik adı]', '[Tür]', '[Konum]', false, 3)
+) AS v(block_no, title, event_type, location, is_next, sort_order)
+WHERE NOT EXISTS (SELECT 1 FROM events);
+
+INSERT INTO gallery_items (activity_key, media_type, src, poster_src, alt, sort_order)
+SELECT * FROM (VALUES
+  ('hackathon', 'video', '/videos/hackathon-recap.mp4', '/videos/hackathon-recap-poster.jpg', 'Hackathon etkinliğinden kısa video', 0),
+  ('hackathon', 'image', '/images/hackathon/hackathon-01.jpg', NULL, 'Ekip üyeleri hackathon molasında', 1),
+  ('hackathon', 'image', '/images/hackathon/hackathon-02.jpg', NULL, 'Avalanche Builder Hub etkinliğinde topluluk fotoğrafı', 2),
+  ('hackathon', 'image', '/images/hackathon/hackathon-03.jpg', NULL, 'ESTÜ BlockChain ve Avalanche Developer Academy katılımcıları', 3),
+  ('hackathon', 'image', '/images/hackathon/hackathon-04.jpg', NULL, 'CertChain proje fikri üzerinde çalışan takım', 4),
+  ('hackathon', 'image', '/images/hackathon/hackathon-05.jpg', NULL, 'Takım arkadaşlarıyla ideation oturumu', 5),
+  ('hackathon', 'image', '/images/hackathon/hackathon-06.jpg', NULL, 'Proje geliştirme sırasında laptop başında çalışma', 6),
+  ('hackathon', 'image', '/images/hackathon/hackathon-07.jpg', NULL, 'HealthChain AI proje sunumu', 7),
+  ('hackathon', 'image', '/images/hackathon/hackathon-08.jpg', NULL, 'Avalanche sunumunu dinleyen katılımcılar', 8)
+) AS v(activity_key, media_type, src, poster_src, alt, sort_order)
+WHERE NOT EXISTS (SELECT 1 FROM gallery_items WHERE activity_key = 'hackathon');
