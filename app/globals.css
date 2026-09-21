@@ -227,6 +227,11 @@ h2{margin:14px 0 0;font-size:clamp(40px,5.2vw,72px);line-height:1}
   html{scroll-behavior:auto}
   .btn,.rail i{transition:none}
 }
+@media (max-width:380px){
+  .nav-in{padding-left:10px;padding-right:4px;gap:8px}
+  .brand span.disp{display:none}
+  .links a.join{padding:0 14px;margin-left:4px}
+}
 
 /* ADMIN */
 html:has(.admin-body){scroll-padding-top:0}
