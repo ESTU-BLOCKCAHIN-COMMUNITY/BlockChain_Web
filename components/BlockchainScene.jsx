@@ -498,21 +498,35 @@ export default function BlockchainScene() {
     var mx = 0, my = 0, tmx = 0, tmy = 0;
     var ptrX = 0, ptrY = 0, hasPtr = false, clickX = 0, clickY = 0, impulse = 0, clickReq = false;
     var interactive = !reduce && window.matchMedia('(pointer: fine)').matches;
+    var downX = 0, downY = 0, downT = 0, tapCandidate = false;
     function onPointerMove(e) {
       tmx = (e.clientX / vw - 0.5) * 2;
       tmy = (e.clientY / vh - 0.5) * 2;
       ptrX = e.clientX; ptrY = e.clientY; hasPtr = true;
     }
     function onMouseLeave() { hasPtr = false; }
+    /* tap-to-tamper works with mouse and touch alike; on touch we only count it as a
+       tap (not the start of a scroll) if the finger didn't move or linger too long */
     function onPointerDown(e) {
-      if (!interactive) return;
       if (e.target && e.target.closest && e.target.closest('a,button,input,textarea,select')) return;
-      clickX = e.clientX; clickY = e.clientY; impulse = 1; clickReq = true;
+      downX = e.clientX; downY = e.clientY; downT = performance.now();
+      tapCandidate = true;
+      if (interactive) impulse = 1;
     }
+    function onPointerUp(e) {
+      if (!tapCandidate) return;
+      tapCandidate = false;
+      var dx = e.clientX - downX, dy = e.clientY - downY;
+      if (dx * dx + dy * dy > 100 || performance.now() - downT > 600) return;
+      clickX = e.clientX; clickY = e.clientY; clickReq = true;
+    }
+    function onPointerCancel() { tapCandidate = false; }
     if (!reduce) {
       window.addEventListener('pointermove', onPointerMove, { passive: true });
       document.documentElement.addEventListener('mouseleave', onMouseLeave);
       window.addEventListener('pointerdown', onPointerDown, { passive: true });
+      window.addEventListener('pointerup', onPointerUp, { passive: true });
+      window.addEventListener('pointercancel', onPointerCancel, { passive: true });
     }
     var wp = new THREE.Vector3(), push = new THREE.Vector3(), qInv = new THREE.Quaternion();
     var raycaster = new THREE.Raycaster(), ndc = new THREE.Vector2();
@@ -725,6 +739,8 @@ export default function BlockchainScene() {
         window.removeEventListener('pointermove', onPointerMove);
         document.documentElement.removeEventListener('mouseleave', onMouseLeave);
         window.removeEventListener('pointerdown', onPointerDown);
+        window.removeEventListener('pointerup', onPointerUp);
+        window.removeEventListener('pointercancel', onPointerCancel);
       }
       if (io) io.disconnect();
       if (hudFix) hudFix.removeEventListener('click', repairChain);

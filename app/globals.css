@@ -190,7 +190,11 @@ h2{margin:14px 0 0;font-size:clamp(40px,5.2vw,72px);line-height:1}
 .rv.in{opacity:1;transform:none}
 .code .ln{opacity:0;transition:opacity .5s ease}
 .code.typed .ln{opacity:1}
-@media (max-width:899px){.hud,.hudctl{display:none}}
+@media (max-width:899px){
+  .hud{font-size:10.5px;bottom:calc(14px + env(safe-area-inset-bottom,0px));right:14px;max-width:62vw}
+  .hudctl{bottom:calc(96px + env(safe-area-inset-bottom,0px));right:14px}
+  .hudfix{font-size:11px;padding:9px 12px;min-height:40px}
+}
 @media (prefers-reduced-motion: reduce){
   .rv{opacity:1;transform:none;transition:none}
   .code .ln{opacity:1;transition:none}
