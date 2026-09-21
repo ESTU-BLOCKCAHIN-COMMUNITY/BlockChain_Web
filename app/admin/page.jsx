@@ -292,11 +292,12 @@ export default async function AdminPage({ searchParams }) {
     );
   }
 
-  const [members, events, hackathonItems, egitimItems, communities, activities] = await Promise.all([
+  const [members, events, hackathonItems, egitimItems, soylesiItems, communities, activities] = await Promise.all([
     getTeamMembers(),
     getEvents(),
     getGalleryItems('hackathon'),
     getGalleryItems('egitim'),
+    getGalleryItems('soylesi'),
     getCommunities(),
     getActivities(),
   ]);
@@ -315,6 +316,7 @@ export default async function AdminPage({ searchParams }) {
           <a href="#faaliyetler-yon">Faaliyetler</a>
           <a href="#egitim-galeri-yon">Eğitim Galerisi</a>
           <a href="#hackathon-galeri-yon">Hackathon Galerisi</a>
+          <a href="#soylesi-galeri-yon">Söyleşi Galerisi</a>
         </nav>
         <TeamSection members={members} />
         <CommunitiesSection communities={communities} />
@@ -322,6 +324,7 @@ export default async function AdminPage({ searchParams }) {
         <ActivitiesSection activities={activities} />
         <GallerySection id="egitim-galeri-yon" title="Eğitim Galerisi" activityKey="egitim" items={egitimItems} />
         <GallerySection id="hackathon-galeri-yon" title="Hackathon Galerisi" activityKey="hackathon" items={hackathonItems} />
+        <GallerySection id="soylesi-galeri-yon" title="Söyleşi & Mentorluk Galerisi" activityKey="soylesi" items={soylesiItems} />
       </div>
     </div>
   );
