@@ -135,10 +135,10 @@ function EventsSection({ events }) {
   );
 }
 
-function GallerySection({ items }) {
+function GallerySection({ title, activityKey, items }) {
   return (
     <section>
-      <h2>Hackathon Galerisi</h2>
+      <h2>{title}</h2>
       <div className="admin-table-wrap"><table>
         <thead>
           <tr><th>Tür</th><th>Kaynak</th><th>Poster (video)</th><th>Alt metin</th><th>Sıra</th><th></th></tr>
@@ -164,12 +164,12 @@ function GallerySection({ items }) {
       <h3>Yeni galeri öğesi</h3>
       <p className="admin-hint">Görsel/video dosyasını önce <code>public/images/</code> veya <code>public/videos/</code> altına ekleyip yolunu buraya yazın.</p>
       <form action={addGalleryItemAction} className="admin-add-form">
-        <input type="hidden" name="activityKey" value="hackathon" />
+        <input type="hidden" name="activityKey" value={activityKey} />
         <select name="mediaType" defaultValue="image">
           <option value="image">Fotoğraf</option>
           <option value="video">Video</option>
         </select>
-        <input name="src" placeholder="/images/hackathon/yeni.jpg" required />
+        <input name="src" placeholder={`/images/${activityKey}/yeni.jpg`} required />
         <input name="posterSrc" placeholder="Video poster (opsiyonel)" />
         <input name="alt" placeholder="Alt metin" />
         <input name="sortOrder" type="number" placeholder="Sıra" defaultValue={0} className="admin-num" />
@@ -239,10 +239,11 @@ export default async function AdminPage({ searchParams }) {
     );
   }
 
-  const [members, events, galleryItems, communities] = await Promise.all([
+  const [members, events, hackathonItems, egitimItems, communities] = await Promise.all([
     getTeamMembers(),
     getEvents(),
     getGalleryItems('hackathon'),
+    getGalleryItems('egitim'),
     getCommunities(),
   ]);
 
@@ -256,7 +257,8 @@ export default async function AdminPage({ searchParams }) {
         <TeamSection members={members} />
         <CommunitiesSection communities={communities} />
         <EventsSection events={events} />
-        <GallerySection items={galleryItems} />
+        <GallerySection title="Eğitim Galerisi" activityKey="egitim" items={egitimItems} />
+        <GallerySection title="Hackathon Galerisi" activityKey="hackathon" items={hackathonItems} />
       </div>
     </div>
   );

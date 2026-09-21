@@ -6,6 +6,7 @@ const ITEMS = [
     n: '#01',
     title: 'Atölye & Bootcamp',
     desc: 'Akıllı sözleşme yazımından test ve deploy sürecine uzanan canlı kodlama oturumları.',
+    gallery: 'egitim',
   },
   {
     n: '#02',
