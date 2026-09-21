@@ -37,192 +37,181 @@ function LoginForm({ error }) {
   );
 }
 
+function DeleteButton({ action, id }) {
+  return (
+    <form action={action} className="admin-inline-form">
+      <input type="hidden" name="id" value={id} />
+      <button type="submit" className="admin-danger">Sil</button>
+    </form>
+  );
+}
+
 function TeamSection({ members }) {
   return (
-    <section>
-      <h2>Ekip</h2>
-      <div className="admin-table-wrap"><table>
-        <thead>
-          <tr><th>Ad Soyad</th><th>Görev</th><th>Fotoğraf URL</th><th>Sıra</th><th></th></tr>
-        </thead>
-        <tbody>
-          {members.map((m) => {
-            const formId = `team-form-${m.id}`;
-            return (
-              <tr key={m.id}>
-                <td><input form={formId} name="name" defaultValue={m.name || ''} placeholder="[Ad Soyad]" /></td>
-                <td><input form={formId} name="role" defaultValue={m.role} required /></td>
-                <td><input form={formId} name="photoUrl" defaultValue={m.photo_url || ''} placeholder="/images/..." /></td>
-                <td><input form={formId} name="sortOrder" type="number" defaultValue={m.sort_order} className="admin-num" /></td>
-                <td className="admin-actions">
-                  <button type="submit" form={formId}>Kaydet</button>
-                  <form action={deleteTeamMemberAction} className="admin-inline-form">
-                    <input type="hidden" name="id" value={m.id} />
-                    <button type="submit" className="admin-danger">Sil</button>
-                  </form>
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table></div>
-      {members.map((m) => (
-        <form key={m.id} id={`team-form-${m.id}`} action={updateTeamMemberAction} hidden>
-          <input type="hidden" name="id" value={m.id} />
-        </form>
-      ))}
-      <h3>Yeni ekip üyesi</h3>
-      <form action={addTeamMemberAction} className="admin-add-form">
-        <input name="name" placeholder="Ad Soyad (boş bırakılabilir)" />
-        <input name="role" placeholder="Görev" required />
-        <input name="photoUrl" placeholder="Fotoğraf URL" />
-        <input name="sortOrder" type="number" placeholder="Sıra" defaultValue={0} className="admin-num" />
-        <button type="submit">Ekle</button>
-      </form>
-    </section>
-  );
-}
-
-function EventsSection({ events }) {
-  return (
-    <section>
-      <h2>Etkinlikler</h2>
-      <div className="admin-table-wrap"><table>
-        <thead>
-          <tr><th>Blok #</th><th>Başlık</th><th>Tür</th><th>Konum</th><th>Tarih</th><th>Sıradaki?</th><th>Sıra</th><th></th></tr>
-        </thead>
-        <tbody>
-          {events.map((e) => {
-            const formId = `event-form-${e.id}`;
-            return (
-              <tr key={e.id}>
-                <td><input form={formId} name="blockNo" defaultValue={e.block_no} className="admin-num" /></td>
-                <td><input form={formId} name="title" defaultValue={e.title} required /></td>
-                <td><input form={formId} name="eventType" defaultValue={e.event_type} /></td>
-                <td><input form={formId} name="location" defaultValue={e.location} /></td>
-                <td><input form={formId} name="eventDate" type="date" defaultValue={e.event_date ? String(e.event_date).slice(0, 10) : ''} /></td>
-                <td><input form={formId} name="isNext" type="checkbox" defaultChecked={e.is_next} /></td>
-                <td><input form={formId} name="sortOrder" type="number" defaultValue={e.sort_order} className="admin-num" /></td>
-                <td className="admin-actions">
-                  <button type="submit" form={formId}>Kaydet</button>
-                  <form action={deleteEventAction} className="admin-inline-form">
-                    <input type="hidden" name="id" value={e.id} />
-                    <button type="submit" className="admin-danger">Sil</button>
-                  </form>
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table></div>
-      {events.map((e) => (
-        <form key={e.id} id={`event-form-${e.id}`} action={updateEventAction} hidden>
-          <input type="hidden" name="id" value={e.id} />
-        </form>
-      ))}
-      <h3>Yeni etkinlik</h3>
-      <form action={addEventAction} className="admin-add-form">
-        <input name="blockNo" placeholder="Blok #" className="admin-num" />
-        <input name="title" placeholder="Başlık" required />
-        <input name="eventType" placeholder="Tür" />
-        <input name="location" placeholder="Konum" />
-        <input name="eventDate" type="date" />
-        <label><input name="isNext" type="checkbox" /> Sıradaki</label>
-        <input name="sortOrder" type="number" placeholder="Sıra" defaultValue={0} className="admin-num" />
-        <button type="submit">Ekle</button>
-      </form>
-    </section>
-  );
-}
-
-function GallerySection({ title, activityKey, items }) {
-  return (
-    <section>
-      <h2>{title}</h2>
-      <div className="admin-table-wrap"><table>
-        <thead>
-          <tr><th>Tür</th><th>Kaynak</th><th>Poster (video)</th><th>Alt metin</th><th>Sıra</th><th></th></tr>
-        </thead>
-        <tbody>
-          {items.map((g) => (
-            <tr key={g.id}>
-              <td>{g.media_type}</td>
-              <td className="admin-src">{g.src}</td>
-              <td className="admin-src">{g.poster_src || '—'}</td>
-              <td>{g.alt}</td>
-              <td>{g.sort_order}</td>
-              <td className="admin-actions">
-                <form action={deleteGalleryItemAction}>
-                  <input type="hidden" name="id" value={g.id} />
-                  <button type="submit" className="admin-danger">Sil</button>
-                </form>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table></div>
-      <h3>Yeni galeri öğesi</h3>
-      <p className="admin-hint">Görsel/video dosyasını önce <code>public/images/</code> veya <code>public/videos/</code> altına ekleyip yolunu buraya yazın.</p>
-      <form action={addGalleryItemAction} className="admin-add-form">
-        <input type="hidden" name="activityKey" value={activityKey} />
-        <select name="mediaType" defaultValue="image">
-          <option value="image">Fotoğraf</option>
-          <option value="video">Video</option>
-        </select>
-        <input name="src" placeholder={`/images/${activityKey}/yeni.jpg`} required />
-        <input name="posterSrc" placeholder="Video poster (opsiyonel)" />
-        <input name="alt" placeholder="Alt metin" />
-        <input name="sortOrder" type="number" placeholder="Sıra" defaultValue={0} className="admin-num" />
-        <button type="submit">Ekle</button>
-      </form>
+    <section id="ekip-yon">
+      <h2>Ekip <span className="admin-count">{members.length}</span></h2>
+      <div className="admin-cards">
+        {members.map((m) => (
+          <div className="admin-card" key={m.id}>
+            <form action={updateTeamMemberAction} className="admin-fields">
+              <input type="hidden" name="id" value={m.id} />
+              <label>Ad Soyad<input name="name" defaultValue={m.name || ''} placeholder="[Ad Soyad]" /></label>
+              <label>Görev<input name="role" defaultValue={m.role} required /></label>
+              <label>Fotoğraf URL<input name="photoUrl" defaultValue={m.photo_url || ''} placeholder="/images/..." /></label>
+              <label className="admin-field-narrow">Sıra<input name="sortOrder" type="number" defaultValue={m.sort_order} /></label>
+              <div className="admin-card-actions">
+                <button type="submit">Kaydet</button>
+                <DeleteButton action={deleteTeamMemberAction} id={m.id} />
+              </div>
+            </form>
+          </div>
+        ))}
+        <div className="admin-card admin-card-new">
+          <p className="admin-card-new-label">+ Yeni ekip üyesi</p>
+          <form action={addTeamMemberAction} className="admin-fields">
+            <label>Ad Soyad<input name="name" placeholder="Boş bırakılabilir" /></label>
+            <label>Görev<input name="role" required /></label>
+            <label>Fotoğraf URL<input name="photoUrl" placeholder="/images/..." /></label>
+            <label className="admin-field-narrow">Sıra<input name="sortOrder" type="number" defaultValue={0} /></label>
+            <div className="admin-card-actions">
+              <button type="submit">Ekle</button>
+            </div>
+          </form>
+        </div>
+      </div>
     </section>
   );
 }
 
 function CommunitiesSection({ communities }) {
   return (
-    <section>
-      <h2>Topluluklar</h2>
-      <div className="admin-table-wrap"><table>
-        <thead>
-          <tr><th>Ad</th><th>Açıklama</th><th>Sorumlu Ad Soyad</th><th>Sorumlu Fotoğraf URL</th><th>Sıra</th><th></th></tr>
-        </thead>
-        <tbody>
-          {communities.map((c) => {
-            const formId = `community-form-${c.id}`;
-            return (
-              <tr key={c.id}>
-                <td><input form={formId} name="name" defaultValue={c.name} required /></td>
-                <td><input form={formId} name="description" defaultValue={c.description || ''} placeholder="[Açıklama]" /></td>
-                <td><input form={formId} name="leadName" defaultValue={c.lead_name || ''} placeholder="[Ad Soyad]" /></td>
-                <td><input form={formId} name="leadPhotoUrl" defaultValue={c.lead_photo_url || ''} placeholder="/images/..." /></td>
-                <td><input form={formId} name="sortOrder" type="number" defaultValue={c.sort_order} className="admin-num" /></td>
-                <td className="admin-actions">
-                  <button type="submit" form={formId}>Kaydet</button>
-                  <form action={deleteCommunityAction} className="admin-inline-form">
-                    <input type="hidden" name="id" value={c.id} />
-                    <button type="submit" className="admin-danger">Sil</button>
-                  </form>
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table></div>
-      {communities.map((c) => (
-        <form key={c.id} id={`community-form-${c.id}`} action={updateCommunityAction} hidden>
-          <input type="hidden" name="id" value={c.id} />
-        </form>
-      ))}
-      <h3>Yeni topluluk</h3>
-      <form action={addCommunityAction} className="admin-add-form">
-        <input name="name" placeholder="Ad (örn. DevTeam)" required />
-        <input name="description" placeholder="Açıklama" />
-        <input name="leadName" placeholder="Sorumlu Ad Soyad" />
-        <input name="leadPhotoUrl" placeholder="Sorumlu Fotoğraf URL" />
-        <input name="sortOrder" type="number" placeholder="Sıra" defaultValue={0} className="admin-num" />
-        <button type="submit">Ekle</button>
-      </form>
+    <section id="topluluklar-yon">
+      <h2>Topluluklar <span className="admin-count">{communities.length}</span></h2>
+      <div className="admin-cards">
+        {communities.map((c) => (
+          <div className="admin-card" key={c.id}>
+            <form action={updateCommunityAction} className="admin-fields">
+              <input type="hidden" name="id" value={c.id} />
+              <label>Ad<input name="name" defaultValue={c.name} required /></label>
+              <label className="admin-field-wide">Açıklama<input name="description" defaultValue={c.description || ''} placeholder="[Açıklama]" /></label>
+              <label>Sorumlu Ad Soyad<input name="leadName" defaultValue={c.lead_name || ''} placeholder="[Ad Soyad]" /></label>
+              <label>Sorumlu Fotoğraf URL<input name="leadPhotoUrl" defaultValue={c.lead_photo_url || ''} placeholder="/images/..." /></label>
+              <label className="admin-field-narrow">Sıra<input name="sortOrder" type="number" defaultValue={c.sort_order} /></label>
+              <div className="admin-card-actions">
+                <button type="submit">Kaydet</button>
+                <DeleteButton action={deleteCommunityAction} id={c.id} />
+              </div>
+            </form>
+          </div>
+        ))}
+        <div className="admin-card admin-card-new">
+          <p className="admin-card-new-label">+ Yeni topluluk</p>
+          <form action={addCommunityAction} className="admin-fields">
+            <label>Ad<input name="name" placeholder="örn. DevTeam" required /></label>
+            <label className="admin-field-wide">Açıklama<input name="description" /></label>
+            <label>Sorumlu Ad Soyad<input name="leadName" /></label>
+            <label>Sorumlu Fotoğraf URL<input name="leadPhotoUrl" placeholder="/images/..." /></label>
+            <label className="admin-field-narrow">Sıra<input name="sortOrder" type="number" defaultValue={0} /></label>
+            <div className="admin-card-actions">
+              <button type="submit">Ekle</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function EventsSection({ events }) {
+  return (
+    <section id="etkinlikler-yon">
+      <h2>Etkinlikler <span className="admin-count">{events.length}</span></h2>
+      <div className="admin-cards">
+        {events.map((e) => (
+          <div className="admin-card" key={e.id}>
+            <form action={updateEventAction} className="admin-fields">
+              <input type="hidden" name="id" value={e.id} />
+              <label className="admin-field-narrow">Blok #<input name="blockNo" defaultValue={e.block_no} /></label>
+              <label>Başlık<input name="title" defaultValue={e.title} required /></label>
+              <label>Tür<input name="eventType" defaultValue={e.event_type} /></label>
+              <label>Konum<input name="location" defaultValue={e.location} /></label>
+              <label>Tarih<input name="eventDate" type="date" defaultValue={e.event_date ? String(e.event_date).slice(0, 10) : ''} /></label>
+              <label className="admin-field-narrow">Sıra<input name="sortOrder" type="number" defaultValue={e.sort_order} /></label>
+              <label className="admin-checkbox-field"><input name="isNext" type="checkbox" defaultChecked={e.is_next} /> Sıradaki etkinlik</label>
+              <div className="admin-card-actions">
+                <button type="submit">Kaydet</button>
+                <DeleteButton action={deleteEventAction} id={e.id} />
+              </div>
+            </form>
+          </div>
+        ))}
+        <div className="admin-card admin-card-new">
+          <p className="admin-card-new-label">+ Yeni etkinlik</p>
+          <form action={addEventAction} className="admin-fields">
+            <label className="admin-field-narrow">Blok #<input name="blockNo" /></label>
+            <label>Başlık<input name="title" required /></label>
+            <label>Tür<input name="eventType" /></label>
+            <label>Konum<input name="location" /></label>
+            <label>Tarih<input name="eventDate" type="date" /></label>
+            <label className="admin-field-narrow">Sıra<input name="sortOrder" type="number" defaultValue={0} /></label>
+            <label className="admin-checkbox-field"><input name="isNext" type="checkbox" /> Sıradaki etkinlik</label>
+            <div className="admin-card-actions">
+              <button type="submit">Ekle</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function GalleryThumb({ item }) {
+  if (item.media_type === 'video') {
+    return item.poster_src ? (
+      <img className="admin-thumb" src={item.poster_src} alt="" />
+    ) : (
+      <div className="admin-thumb admin-thumb-empty">Video</div>
+    );
+  }
+  return <img className="admin-thumb" src={item.src} alt="" />;
+}
+
+function GallerySection({ id, title, activityKey, items }) {
+  return (
+    <section id={id}>
+      <h2>{title} <span className="admin-count">{items.length}</span></h2>
+      <div className="admin-cards">
+        {items.map((g) => (
+          <div className="admin-card admin-card-gallery" key={g.id}>
+            <GalleryThumb item={g} />
+            <div className="admin-gallery-info">
+              <p className="admin-gallery-alt">{g.alt || <em>alt metin yok</em>}</p>
+              <p className="admin-src">{g.src}</p>
+              <DeleteButton action={deleteGalleryItemAction} id={g.id} />
+            </div>
+          </div>
+        ))}
+        <div className="admin-card admin-card-new">
+          <p className="admin-card-new-label">+ Yeni galeri öğesi</p>
+          <p className="admin-hint">Görsel/video dosyasını önce <code>public/images/</code> veya <code>public/videos/</code> altına ekleyip yolunu buraya yazın.</p>
+          <form action={addGalleryItemAction} className="admin-fields">
+            <input type="hidden" name="activityKey" value={activityKey} />
+            <label>Tür
+              <select name="mediaType" defaultValue="image">
+                <option value="image">Fotoğraf</option>
+                <option value="video">Video</option>
+              </select>
+            </label>
+            <label className="admin-field-wide">Kaynak<input name="src" placeholder={`/images/${activityKey}/yeni.jpg`} required /></label>
+            <label className="admin-field-wide">Video poster (opsiyonel)<input name="posterSrc" /></label>
+            <label className="admin-field-wide">Alt metin<input name="alt" /></label>
+            <label className="admin-field-narrow">Sıra<input name="sortOrder" type="number" defaultValue={0} /></label>
+            <div className="admin-card-actions">
+              <button type="submit">Ekle</button>
+            </div>
+          </form>
+        </div>
+      </div>
     </section>
   );
 }
@@ -254,11 +243,18 @@ export default async function AdminPage({ searchParams }) {
           <h1>ESTÜ BlockChain · Yönetim</h1>
           <form action={logoutAction}><button type="submit">Çıkış yap</button></form>
         </header>
+        <nav className="admin-nav">
+          <a href="#ekip-yon">Ekip</a>
+          <a href="#topluluklar-yon">Topluluklar</a>
+          <a href="#etkinlikler-yon">Etkinlikler</a>
+          <a href="#egitim-galeri-yon">Eğitim Galerisi</a>
+          <a href="#hackathon-galeri-yon">Hackathon Galerisi</a>
+        </nav>
         <TeamSection members={members} />
         <CommunitiesSection communities={communities} />
         <EventsSection events={events} />
-        <GallerySection title="Eğitim Galerisi" activityKey="egitim" items={egitimItems} />
-        <GallerySection title="Hackathon Galerisi" activityKey="hackathon" items={hackathonItems} />
+        <GallerySection id="egitim-galeri-yon" title="Eğitim Galerisi" activityKey="egitim" items={egitimItems} />
+        <GallerySection id="hackathon-galeri-yon" title="Hackathon Galerisi" activityKey="hackathon" items={hackathonItems} />
       </div>
     </div>
   );
