@@ -103,11 +103,21 @@ SELECT * FROM (VALUES
 ) AS v(activity_key, media_type, src, poster_src, alt, sort_order)
 WHERE NOT EXISTS (SELECT 1 FROM gallery_items WHERE activity_key = 'egitim');
 
+INSERT INTO gallery_items (activity_key, media_type, src, poster_src, alt, sort_order)
+SELECT * FROM (VALUES
+  ('soylesi', 'image', '/images/soylesi/soylesi-01.jpg', NULL, 'BlockchainX İstanbul konferansında ESTÜ BlockChain ekibi', 0),
+  ('soylesi', 'image', '/images/soylesi/soylesi-02.jpg', NULL, 'BlockchainX İstanbul''da kulüp üyeleri', 1),
+  ('soylesi', 'image', '/images/soylesi/soylesi-03.jpg', NULL, '3. Gençlik Festivali''nde ESTÜ BlockChain standı', 2),
+  ('soylesi', 'image', '/images/soylesi/soylesi-04.jpg', NULL, 'Google Developer Group etkinliğinde katılımcılarla grup fotoğrafı', 3),
+  ('soylesi', 'image', '/images/soylesi/soylesi-05.jpg', NULL, 'Google Developer Group etkinliğinde bir sunumu dinleyen katılımcılar', 4)
+) AS v(activity_key, media_type, src, poster_src, alt, sort_order)
+WHERE NOT EXISTS (SELECT 1 FROM gallery_items WHERE activity_key = 'soylesi');
+
 INSERT INTO activities (badge, title, description, gallery_key, featured, sort_order)
 SELECT * FROM (VALUES
   ('#01', 'Atölye & Bootcamp', 'Akıllı sözleşme yazımından test ve deploy sürecine uzanan canlı kodlama oturumları.', 'egitim', false, 1),
   ('#02', 'Hackathon', 'Takım kurup kısa sürede çalışan bir prototip çıkardığımız üretim odaklı etkinlikler.', 'hackathon', true, 2),
   ('#03', 'Açık Kaynak', 'Üyelerin GitHub üzerinde birlikte geliştirdiği, herkesin katkı verebileceği projeler.', NULL, false, 3),
-  ('#04', 'Söyleşi & Mentorluk', 'Deneyimli geliştiricilerle teknik söyleşiler, kod inceleme ve birebir geri bildirim.', NULL, false, 4)
+  ('#04', 'Söyleşi & Mentorluk', 'Deneyimli geliştiricilerle teknik söyleşiler, kod inceleme ve birebir geri bildirim.', 'soylesi', false, 4)
 ) AS v(badge, title, description, gallery_key, featured, sort_order)
 WHERE NOT EXISTS (SELECT 1 FROM activities);
