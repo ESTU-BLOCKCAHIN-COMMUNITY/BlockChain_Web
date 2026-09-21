@@ -79,7 +79,8 @@ SELECT * FROM (VALUES
   ('hackathon', 'image', '/images/hackathon/hackathon-05.jpg', NULL, 'Takım arkadaşlarıyla ideation oturumu', 5),
   ('hackathon', 'image', '/images/hackathon/hackathon-06.jpg', NULL, 'Proje geliştirme sırasında laptop başında çalışma', 6),
   ('hackathon', 'image', '/images/hackathon/hackathon-07.jpg', NULL, 'HealthChain AI proje sunumu', 7),
-  ('hackathon', 'image', '/images/hackathon/hackathon-08.jpg', NULL, 'Avalanche sunumunu dinleyen katılımcılar', 8)
+  ('hackathon', 'image', '/images/hackathon/hackathon-08.jpg', NULL, 'Avalanche sunumunu dinleyen katılımcılar', 8),
+  ('hackathon', 'image', '/images/hackathon/hackathon-09.jpg', NULL, 'Monad Blitz Çanakkale hackathonunda bir katılımcı', 9)
 ) AS v(activity_key, media_type, src, poster_src, alt, sort_order)
 WHERE NOT EXISTS (SELECT 1 FROM gallery_items WHERE activity_key = 'hackathon');
 
