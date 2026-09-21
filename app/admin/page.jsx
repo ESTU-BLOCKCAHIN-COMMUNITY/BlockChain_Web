@@ -1,6 +1,7 @@
 import { cookies } from 'next/headers';
 import { verifySessionToken, ADMIN_COOKIE_NAME } from '../../lib/auth';
-import { getTeamMembers, getEvents, getGalleryItems, getCommunities } from '../../lib/content';
+import { getTeamMembers, getEvents, getGalleryItems, getCommunities, getActivities } from '../../lib/content';
+import UploadField from './UploadField';
 import {
   loginAction,
   logoutAction,
@@ -15,6 +16,9 @@ import {
   addCommunityAction,
   updateCommunityAction,
   deleteCommunityAction,
+  addActivityAction,
+  updateActivityAction,
+  deleteActivityAction,
 } from './actions';
 
 export const dynamic = 'force-dynamic';
@@ -57,7 +61,10 @@ function TeamSection({ members }) {
               <input type="hidden" name="id" value={m.id} />
               <label>Ad Soyad<input name="name" defaultValue={m.name || ''} placeholder="[Ad Soyad]" /></label>
               <label>Görev<input name="role" defaultValue={m.role} required /></label>
-              <label>Fotoğraf URL<input name="photoUrl" defaultValue={m.photo_url || ''} placeholder="/images/..." /></label>
+              <label className="admin-field-wide">Fotoğraf
+                <input id={`team-photo-${m.id}`} name="photoUrl" defaultValue={m.photo_url || ''} placeholder="/images/... veya yükle" />
+                <UploadField targetId={`team-photo-${m.id}`} accept="image/*" label="Fotoğraf yükle" />
+              </label>
               <label className="admin-field-narrow">Sıra<input name="sortOrder" type="number" defaultValue={m.sort_order} /></label>
               <div className="admin-card-actions">
                 <button type="submit">Kaydet</button>
@@ -71,7 +78,10 @@ function TeamSection({ members }) {
           <form action={addTeamMemberAction} className="admin-fields">
             <label>Ad Soyad<input name="name" placeholder="Boş bırakılabilir" /></label>
             <label>Görev<input name="role" required /></label>
-            <label>Fotoğraf URL<input name="photoUrl" placeholder="/images/..." /></label>
+            <label className="admin-field-wide">Fotoğraf
+              <input id="team-photo-new" name="photoUrl" placeholder="/images/... veya yükle" />
+              <UploadField targetId="team-photo-new" accept="image/*" label="Fotoğraf yükle" />
+            </label>
             <label className="admin-field-narrow">Sıra<input name="sortOrder" type="number" defaultValue={0} /></label>
             <div className="admin-card-actions">
               <button type="submit">Ekle</button>
@@ -95,7 +105,10 @@ function CommunitiesSection({ communities }) {
               <label>Ad<input name="name" defaultValue={c.name} required /></label>
               <label className="admin-field-wide">Açıklama<input name="description" defaultValue={c.description || ''} placeholder="[Açıklama]" /></label>
               <label>Sorumlu Ad Soyad<input name="leadName" defaultValue={c.lead_name || ''} placeholder="[Ad Soyad]" /></label>
-              <label>Sorumlu Fotoğraf URL<input name="leadPhotoUrl" defaultValue={c.lead_photo_url || ''} placeholder="/images/..." /></label>
+              <label className="admin-field-wide">Sorumlu Fotoğraf
+                <input id={`community-photo-${c.id}`} name="leadPhotoUrl" defaultValue={c.lead_photo_url || ''} placeholder="/images/... veya yükle" />
+                <UploadField targetId={`community-photo-${c.id}`} accept="image/*" label="Fotoğraf yükle" />
+              </label>
               <label className="admin-field-narrow">Sıra<input name="sortOrder" type="number" defaultValue={c.sort_order} /></label>
               <div className="admin-card-actions">
                 <button type="submit">Kaydet</button>
@@ -110,7 +123,10 @@ function CommunitiesSection({ communities }) {
             <label>Ad<input name="name" placeholder="örn. DevTeam" required /></label>
             <label className="admin-field-wide">Açıklama<input name="description" /></label>
             <label>Sorumlu Ad Soyad<input name="leadName" /></label>
-            <label>Sorumlu Fotoğraf URL<input name="leadPhotoUrl" placeholder="/images/..." /></label>
+            <label className="admin-field-wide">Sorumlu Fotoğraf
+              <input id="community-photo-new" name="leadPhotoUrl" placeholder="/images/... veya yükle" />
+              <UploadField targetId="community-photo-new" accept="image/*" label="Fotoğraf yükle" />
+            </label>
             <label className="admin-field-narrow">Sıra<input name="sortOrder" type="number" defaultValue={0} /></label>
             <div className="admin-card-actions">
               <button type="submit">Ekle</button>
@@ -165,6 +181,48 @@ function EventsSection({ events }) {
   );
 }
 
+function ActivitiesSection({ activities }) {
+  return (
+    <section id="faaliyetler-yon">
+      <h2>Faaliyetler <span className="admin-count">{activities.length}</span></h2>
+      <div className="admin-cards">
+        {activities.map((a) => (
+          <div className="admin-card" key={a.id}>
+            <form action={updateActivityAction} className="admin-fields">
+              <input type="hidden" name="id" value={a.id} />
+              <label className="admin-field-narrow">Rozet<input name="badge" defaultValue={a.badge} placeholder="#01" /></label>
+              <label>Başlık<input name="title" defaultValue={a.title} required /></label>
+              <label className="admin-field-wide">Açıklama<input name="description" defaultValue={a.description || ''} /></label>
+              <label>Galeri anahtarı<input name="galleryKey" defaultValue={a.gallery_key || ''} placeholder="egitim / hackathon / boş" /></label>
+              <label className="admin-field-narrow">Sıra<input name="sortOrder" type="number" defaultValue={a.sort_order} /></label>
+              <label className="admin-checkbox-field"><input name="featured" type="checkbox" defaultChecked={a.featured} /> Öne çıkan</label>
+              <div className="admin-card-actions">
+                <button type="submit">Kaydet</button>
+                <DeleteButton action={deleteActivityAction} id={a.id} />
+              </div>
+            </form>
+          </div>
+        ))}
+        <div className="admin-card admin-card-new">
+          <p className="admin-card-new-label">+ Yeni faaliyet</p>
+          <p className="admin-hint">Galeri anahtarı, ilgili faaliyetin altında hangi galerinin (Eğitim veya Hackathon galerisi) gösterileceğini belirler; galeri istemiyorsanız boş bırakın.</p>
+          <form action={addActivityAction} className="admin-fields">
+            <label className="admin-field-narrow">Rozet<input name="badge" placeholder="#05" /></label>
+            <label>Başlık<input name="title" required /></label>
+            <label className="admin-field-wide">Açıklama<input name="description" /></label>
+            <label>Galeri anahtarı<input name="galleryKey" placeholder="egitim / hackathon / boş" /></label>
+            <label className="admin-field-narrow">Sıra<input name="sortOrder" type="number" defaultValue={0} /></label>
+            <label className="admin-checkbox-field"><input name="featured" type="checkbox" /> Öne çıkan</label>
+            <div className="admin-card-actions">
+              <button type="submit">Ekle</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function GalleryThumb({ item }) {
   if (item.media_type === 'video') {
     return item.poster_src ? (
@@ -193,7 +251,7 @@ function GallerySection({ id, title, activityKey, items }) {
         ))}
         <div className="admin-card admin-card-new">
           <p className="admin-card-new-label">+ Yeni galeri öğesi</p>
-          <p className="admin-hint">Görsel/video dosyasını önce <code>public/images/</code> veya <code>public/videos/</code> altına ekleyip yolunu buraya yazın.</p>
+          <p className="admin-hint">Fotoğrafı/videoyu telefon veya bilgisayardan doğrudan yükleyebilir, ya da elle bir yol/URL yazabilirsiniz.</p>
           <form action={addGalleryItemAction} className="admin-fields">
             <input type="hidden" name="activityKey" value={activityKey} />
             <label>Tür
@@ -202,8 +260,14 @@ function GallerySection({ id, title, activityKey, items }) {
                 <option value="video">Video</option>
               </select>
             </label>
-            <label className="admin-field-wide">Kaynak<input name="src" placeholder={`/images/${activityKey}/yeni.jpg`} required /></label>
-            <label className="admin-field-wide">Video poster (opsiyonel)<input name="posterSrc" /></label>
+            <label className="admin-field-wide">Kaynak
+              <input id={`gallery-src-${id}`} name="src" placeholder={`/images/${activityKey}/yeni.jpg`} required />
+              <UploadField targetId={`gallery-src-${id}`} label="Fotoğraf/video yükle" />
+            </label>
+            <label className="admin-field-wide">Video poster (opsiyonel)
+              <input id={`gallery-poster-${id}`} name="posterSrc" />
+              <UploadField targetId={`gallery-poster-${id}`} accept="image/*" label="Poster yükle" />
+            </label>
             <label className="admin-field-wide">Alt metin<input name="alt" /></label>
             <label className="admin-field-narrow">Sıra<input name="sortOrder" type="number" defaultValue={0} /></label>
             <div className="admin-card-actions">
@@ -228,12 +292,13 @@ export default async function AdminPage({ searchParams }) {
     );
   }
 
-  const [members, events, hackathonItems, egitimItems, communities] = await Promise.all([
+  const [members, events, hackathonItems, egitimItems, communities, activities] = await Promise.all([
     getTeamMembers(),
     getEvents(),
     getGalleryItems('hackathon'),
     getGalleryItems('egitim'),
     getCommunities(),
+    getActivities(),
   ]);
 
   return (
@@ -247,12 +312,14 @@ export default async function AdminPage({ searchParams }) {
           <a href="#ekip-yon">Ekip</a>
           <a href="#topluluklar-yon">Topluluklar</a>
           <a href="#etkinlikler-yon">Etkinlikler</a>
+          <a href="#faaliyetler-yon">Faaliyetler</a>
           <a href="#egitim-galeri-yon">Eğitim Galerisi</a>
           <a href="#hackathon-galeri-yon">Hackathon Galerisi</a>
         </nav>
         <TeamSection members={members} />
         <CommunitiesSection communities={communities} />
         <EventsSection events={events} />
+        <ActivitiesSection activities={activities} />
         <GallerySection id="egitim-galeri-yon" title="Eğitim Galerisi" activityKey="egitim" items={egitimItems} />
         <GallerySection id="hackathon-galeri-yon" title="Hackathon Galerisi" activityKey="hackathon" items={hackathonItems} />
       </div>

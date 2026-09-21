@@ -1,31 +1,5 @@
-import { getGalleryItems } from '../lib/content';
+import { getActivities, getGalleryItems } from '../lib/content';
 import GalleryVideo from './GalleryVideo';
-
-const ITEMS = [
-  {
-    n: '#01',
-    title: 'Atölye & Bootcamp',
-    desc: 'Akıllı sözleşme yazımından test ve deploy sürecine uzanan canlı kodlama oturumları.',
-    gallery: 'egitim',
-  },
-  {
-    n: '#02',
-    title: 'Hackathon',
-    desc: 'Takım kurup kısa sürede çalışan bir prototip çıkardığımız üretim odaklı etkinlikler.',
-    gallery: 'hackathon',
-    featured: true,
-  },
-  {
-    n: '#03',
-    title: 'Açık Kaynak',
-    desc: 'Üyelerin GitHub üzerinde birlikte geliştirdiği, herkesin katkı verebileceği projeler.',
-  },
-  {
-    n: '#04',
-    title: 'Söyleşi & Mentorluk',
-    desc: 'Deneyimli geliştiricilerle teknik söyleşiler, kod inceleme ve birebir geri bildirim.',
-  },
-];
 
 async function Gallery({ activityKey }) {
   const items = await getGalleryItems(activityKey);
@@ -50,7 +24,9 @@ async function Gallery({ activityKey }) {
   );
 }
 
-export default function Activities() {
+export default async function Activities() {
+  const items = await getActivities();
+
   return (
     <section id="faaliyetler" className="sec sec-ground2" data-scene="ground">
       <div className="wrap">
@@ -58,16 +34,16 @@ export default function Activities() {
           <p className="label">// 01 faaliyetler</p>
           <h2 className="disp">Kulüpte ne yapıyoruz?</h2>
           <div className="rows">
-            {ITEMS.map((item) => (
-              <div className={item.featured ? 'row row-featured' : 'row'} key={item.n}>
-                <span className="n">{item.n}</span>
+            {items.map((item) => (
+              <div className={item.featured ? 'row row-featured' : 'row'} key={item.id}>
+                <span className="n">{item.badge}</span>
                 <div>
                   <h3>
                     {item.title}
                     {item.featured && <span className="chip-featured">Öne çıkan</span>}
                   </h3>
-                  <p>{item.desc}</p>
-                  {item.gallery && <Gallery activityKey={item.gallery} />}
+                  <p>{item.description}</p>
+                  {item.gallery_key && <Gallery activityKey={item.gallery_key} />}
                 </div>
               </div>
             ))}

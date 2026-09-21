@@ -16,6 +16,9 @@ import {
   addCommunity,
   updateCommunity,
   deleteCommunity,
+  addActivity,
+  updateActivity,
+  deleteActivity,
 } from '../../lib/content';
 
 function refresh() {
@@ -152,6 +155,38 @@ export async function updateCommunityAction(formData) {
 
 export async function deleteCommunityAction(formData) {
   await deleteCommunity(Number(formData.get('id')));
+  refresh();
+  redirect('/admin');
+}
+
+export async function addActivityAction(formData) {
+  await addActivity({
+    badge: formData.get('badge') || '',
+    title: formData.get('title'),
+    description: formData.get('description') || '',
+    galleryKey: formData.get('galleryKey') || null,
+    featured: formData.get('featured') === 'on',
+    sortOrder: Number(formData.get('sortOrder') || 0),
+  });
+  refresh();
+  redirect('/admin');
+}
+
+export async function updateActivityAction(formData) {
+  await updateActivity(Number(formData.get('id')), {
+    badge: formData.get('badge') || '',
+    title: formData.get('title'),
+    description: formData.get('description') || '',
+    galleryKey: formData.get('galleryKey') || null,
+    featured: formData.get('featured') === 'on',
+    sortOrder: Number(formData.get('sortOrder') || 0),
+  });
+  refresh();
+  redirect('/admin');
+}
+
+export async function deleteActivityAction(formData) {
+  await deleteActivity(Number(formData.get('id')));
   refresh();
   redirect('/admin');
 }

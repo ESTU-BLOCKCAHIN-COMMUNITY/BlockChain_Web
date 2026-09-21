@@ -242,6 +242,13 @@ h2{margin:14px 0 0;font-size:clamp(40px,5.2vw,72px);line-height:1}
 .admin-cards button,.admin-login button{background:var(--hi);color:var(--ink);border:none;border-radius:6px;padding:9px 16px;font-weight:600;font-size:13px;cursor:pointer}
 .admin-cards button.admin-danger{background:transparent;color:#FF6B78;border:1px solid #FF6B78}
 
+.admin-upload{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:4px}
+.admin-upload-btn{background:var(--ground);border:1px dashed var(--line);border-radius:6px;padding:7px 12px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;text-align:center}
+.admin-upload-btn:hover{color:var(--on-ground);border-color:var(--muted)}
+.admin-upload-status{font-size:12px}
+.admin-upload-ok{color:#5FD986}
+.admin-upload-err{color:#FF6B78}
+
 .admin-card-gallery{display:flex;gap:14px;align-items:flex-start;padding:12px}
 .admin-thumb{width:88px;height:66px;flex-shrink:0;border-radius:6px;object-fit:cover;background:var(--ground)}
 .admin-thumb-empty{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;font-family:'JetBrains Mono',ui-monospace,monospace}
