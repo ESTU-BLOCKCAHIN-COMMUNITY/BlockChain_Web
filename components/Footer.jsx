@@ -18,6 +18,12 @@ export default function Footer() {
         </div>
         <div className="foot-bot">
           <span>© 2026 ESTÜ BlockChain</span>
+          <nav className="foot-social" aria-label="Sosyal medya">
+            <a href="https://www.instagram.com/estu.blockchain/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://github.com/ESTU-BLOCKCAHIN-COMMUNITY" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/company/estu-blockchain-club/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="mailto:estublockchain7@gmail.com">E-posta</a>
+          </nav>
           <span>Eskişehir Teknik Üniversitesi</span>
         </div>
       </div>
