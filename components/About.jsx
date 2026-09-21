@@ -1,3 +1,27 @@
+import { getCommunities } from '../lib/content';
+
+async function Communities() {
+  const communities = await getCommunities();
+  if (!communities.length) return null;
+
+  return (
+    <div className="communities">
+      {communities.map((c) => (
+        <div className="community" key={c.id}>
+          <b>{c.name}</b>
+          <p>{c.description || '[Açıklama]'}</p>
+          <div className="community-lead">
+            <div className="community-avatar">
+              {c.lead_photo_url ? <img src={c.lead_photo_url} alt={c.lead_name || c.name} /> : null}
+            </div>
+            <span>{c.lead_name || '[Ad Soyad]'}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function About() {
   return (
     <section id="hakkimizda" className="sec sec-ground" data-scene="ground">
@@ -32,6 +56,10 @@ export default function About() {
             <li>Ethereum</li>
             <li>Foundry</li>
           </ul>
+        </div>
+        <div className="col wide">
+          <p className="stack-l">// topluluklarımız</p>
+          <Communities />
         </div>
       </div>
     </section>

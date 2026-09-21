@@ -13,6 +13,9 @@ import {
   deleteEvent,
   addGalleryItem,
   deleteGalleryItem,
+  addCommunity,
+  updateCommunity,
+  deleteCommunity,
 } from '../../lib/content';
 
 function refresh() {
@@ -119,6 +122,36 @@ export async function addGalleryItemAction(formData) {
 
 export async function deleteGalleryItemAction(formData) {
   await deleteGalleryItem(Number(formData.get('id')));
+  refresh();
+  redirect('/admin');
+}
+
+export async function addCommunityAction(formData) {
+  await addCommunity({
+    name: formData.get('name'),
+    description: formData.get('description') || '',
+    leadName: formData.get('leadName') || null,
+    leadPhotoUrl: formData.get('leadPhotoUrl') || null,
+    sortOrder: Number(formData.get('sortOrder') || 0),
+  });
+  refresh();
+  redirect('/admin');
+}
+
+export async function updateCommunityAction(formData) {
+  await updateCommunity(Number(formData.get('id')), {
+    name: formData.get('name'),
+    description: formData.get('description') || '',
+    leadName: formData.get('leadName') || null,
+    leadPhotoUrl: formData.get('leadPhotoUrl') || null,
+    sortOrder: Number(formData.get('sortOrder') || 0),
+  });
+  refresh();
+  redirect('/admin');
+}
+
+export async function deleteCommunityAction(formData) {
+  await deleteCommunity(Number(formData.get('id')));
   refresh();
   redirect('/admin');
 }

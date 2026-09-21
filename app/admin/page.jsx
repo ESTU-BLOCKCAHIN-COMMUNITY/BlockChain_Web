@@ -1,6 +1,6 @@
 import { cookies } from 'next/headers';
 import { verifySessionToken, ADMIN_COOKIE_NAME } from '../../lib/auth';
-import { getTeamMembers, getEvents, getGalleryItems } from '../../lib/content';
+import { getTeamMembers, getEvents, getGalleryItems, getCommunities } from '../../lib/content';
 import {
   loginAction,
   logoutAction,
@@ -12,6 +12,9 @@ import {
   deleteEventAction,
   addGalleryItemAction,
   deleteGalleryItemAction,
+  addCommunityAction,
+  updateCommunityAction,
+  deleteCommunityAction,
 } from './actions';
 
 export const dynamic = 'force-dynamic';
@@ -176,6 +179,54 @@ function GallerySection({ items }) {
   );
 }
 
+function CommunitiesSection({ communities }) {
+  return (
+    <section>
+      <h2>Topluluklar</h2>
+      <div className="admin-table-wrap"><table>
+        <thead>
+          <tr><th>Ad</th><th>Açıklama</th><th>Sorumlu Ad Soyad</th><th>Sorumlu Fotoğraf URL</th><th>Sıra</th><th></th></tr>
+        </thead>
+        <tbody>
+          {communities.map((c) => {
+            const formId = `community-form-${c.id}`;
+            return (
+              <tr key={c.id}>
+                <td><input form={formId} name="name" defaultValue={c.name} required /></td>
+                <td><input form={formId} name="description" defaultValue={c.description || ''} placeholder="[Açıklama]" /></td>
+                <td><input form={formId} name="leadName" defaultValue={c.lead_name || ''} placeholder="[Ad Soyad]" /></td>
+                <td><input form={formId} name="leadPhotoUrl" defaultValue={c.lead_photo_url || ''} placeholder="/images/..." /></td>
+                <td><input form={formId} name="sortOrder" type="number" defaultValue={c.sort_order} className="admin-num" /></td>
+                <td className="admin-actions">
+                  <button type="submit" form={formId}>Kaydet</button>
+                  <form action={deleteCommunityAction} className="admin-inline-form">
+                    <input type="hidden" name="id" value={c.id} />
+                    <button type="submit" className="admin-danger">Sil</button>
+                  </form>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table></div>
+      {communities.map((c) => (
+        <form key={c.id} id={`community-form-${c.id}`} action={updateCommunityAction} hidden>
+          <input type="hidden" name="id" value={c.id} />
+        </form>
+      ))}
+      <h3>Yeni topluluk</h3>
+      <form action={addCommunityAction} className="admin-add-form">
+        <input name="name" placeholder="Ad (örn. DevTeam)" required />
+        <input name="description" placeholder="Açıklama" />
+        <input name="leadName" placeholder="Sorumlu Ad Soyad" />
+        <input name="leadPhotoUrl" placeholder="Sorumlu Fotoğraf URL" />
+        <input name="sortOrder" type="number" placeholder="Sıra" defaultValue={0} className="admin-num" />
+        <button type="submit">Ekle</button>
+      </form>
+    </section>
+  );
+}
+
 export default async function AdminPage({ searchParams }) {
   const authed = await isAuthed();
   const params = await searchParams;
@@ -188,10 +239,11 @@ export default async function AdminPage({ searchParams }) {
     );
   }
 
-  const [members, events, galleryItems] = await Promise.all([
+  const [members, events, galleryItems, communities] = await Promise.all([
     getTeamMembers(),
     getEvents(),
     getGalleryItems('hackathon'),
+    getCommunities(),
   ]);
 
   return (
@@ -202,6 +254,7 @@ export default async function AdminPage({ searchParams }) {
           <form action={logoutAction}><button type="submit">Çıkış yap</button></form>
         </header>
         <TeamSection members={members} />
+        <CommunitiesSection communities={communities} />
         <EventsSection events={events} />
         <GallerySection items={galleryItems} />
       </div>

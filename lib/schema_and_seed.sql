@@ -22,6 +22,16 @@ CREATE TABLE IF NOT EXISTS events (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
+CREATE TABLE IF NOT EXISTS communities (
+  id SERIAL PRIMARY KEY,
+  name TEXT NOT NULL,
+  description TEXT NOT NULL DEFAULT '',
+  lead_name TEXT,
+  lead_photo_url TEXT,
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
 CREATE TABLE IF NOT EXISTS gallery_items (
   id SERIAL PRIMARY KEY,
   activity_key TEXT NOT NULL DEFAULT 'hackathon',
@@ -49,6 +59,15 @@ SELECT * FROM (VALUES
   ('[no]', '[Etkinlik adı]', '[Tür]', '[Konum]', false, 3)
 ) AS v(block_no, title, event_type, location, is_next, sort_order)
 WHERE NOT EXISTS (SELECT 1 FROM events);
+
+INSERT INTO communities (name, description, sort_order)
+SELECT * FROM (VALUES
+  ('DevTeam', '[Açıklama]', 1),
+  ('İşbirliği ve Partnerlik', '[Açıklama]', 2),
+  ('Tasarım ve Medya', '[Açıklama]', 3),
+  ('Organizasyon', '[Açıklama]', 4)
+) AS v(name, description, sort_order)
+WHERE NOT EXISTS (SELECT 1 FROM communities);
 
 INSERT INTO gallery_items (activity_key, media_type, src, poster_src, alt, sort_order)
 SELECT * FROM (VALUES
