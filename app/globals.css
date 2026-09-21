@@ -137,6 +137,7 @@ h2{margin:14px 0 0;font-size:clamp(40px,5.2vw,72px);line-height:1}
 .contact div{display:grid;grid-template-columns:110px minmax(0,1fr);column-gap:16px;padding:14px 0;border-top:1px solid rgba(255,255,255,.34)}
 .contact div:last-child{border-bottom:1px solid rgba(255,255,255,.34)}
 .contact i{font-style:normal;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;color:var(--accent-mute);padding-top:3px}
+.contact span{min-width:0;overflow-wrap:anywhere}
 .contact a{text-underline-offset:3px;transition:opacity .18s ease}
 .contact a:hover{opacity:.7;text-decoration:underline}
 
@@ -198,7 +199,7 @@ h2{margin:14px 0 0;font-size:clamp(40px,5.2vw,72px);line-height:1}
 
 /* ADMIN */
 .admin-body{min-height:100svh;background:var(--ground);color:var(--on-ground);font-family:'Instrument Sans',system-ui,sans-serif;padding:40px 20px}
-.admin-login{max-width:340px;margin:12vh auto 0;display:flex;flex-direction:column;gap:14px;text-align:center}
+.admin-login{max-width:min(340px,100%);margin:12vh auto 0;display:flex;flex-direction:column;gap:14px;text-align:center}
 .admin-login form{display:flex;flex-direction:column;gap:10px}
 .admin-error{color:#FF6B78;font-size:14px}
 .admin-wrap{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:48px}
@@ -206,7 +207,8 @@ h2{margin:14px 0 0;font-size:clamp(40px,5.2vw,72px);line-height:1}
 .admin-wrap h2{margin:0 0 16px;font-family:'Archivo',sans-serif;font-weight:800}
 .admin-wrap h3{margin:28px 0 10px;font-size:16px;color:var(--muted)}
 .admin-hint{font-size:13px;color:var(--muted);margin:0 0 10px}
-.admin-wrap table{width:100%;border-collapse:collapse;font-size:14px}
+.admin-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.admin-wrap table{width:100%;min-width:640px;border-collapse:collapse;font-size:14px}
 .admin-wrap th{text-align:left;color:var(--muted);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:6px 8px;border-bottom:1px solid var(--line)}
 .admin-wrap td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
 .admin-wrap tr{display:table-row}
@@ -218,3 +220,7 @@ h2{margin:14px 0 0;font-size:clamp(40px,5.2vw,72px);line-height:1}
 .admin-wrap button,.admin-login button{background:var(--hi);color:var(--ink);border:none;border-radius:6px;padding:8px 14px;font-weight:600;font-size:13px;cursor:pointer}
 .admin-wrap button.admin-danger{background:transparent;color:#FF6B78;border:1px solid #FF6B78}
 .admin-add-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media (max-width:640px){
+  .admin-body{padding:28px 14px}
+  .admin-wrap{gap:36px}
+}

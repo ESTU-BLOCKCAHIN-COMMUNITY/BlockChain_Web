@@ -38,7 +38,7 @@ function TeamSection({ members }) {
   return (
     <section>
       <h2>Ekip</h2>
-      <table>
+      <div className="admin-table-wrap"><table>
         <thead>
           <tr><th>Ad Soyad</th><th>Görev</th><th>Fotoğraf URL</th><th>Sıra</th><th></th></tr>
         </thead>
@@ -62,7 +62,7 @@ function TeamSection({ members }) {
             );
           })}
         </tbody>
-      </table>
+      </table></div>
       {members.map((m) => (
         <form key={m.id} id={`team-form-${m.id}`} action={updateTeamMemberAction} hidden>
           <input type="hidden" name="id" value={m.id} />
@@ -84,7 +84,7 @@ function EventsSection({ events }) {
   return (
     <section>
       <h2>Etkinlikler</h2>
-      <table>
+      <div className="admin-table-wrap"><table>
         <thead>
           <tr><th>Blok #</th><th>Başlık</th><th>Tür</th><th>Konum</th><th>Tarih</th><th>Sıradaki?</th><th>Sıra</th><th></th></tr>
         </thead>
@@ -111,7 +111,7 @@ function EventsSection({ events }) {
             );
           })}
         </tbody>
-      </table>
+      </table></div>
       {events.map((e) => (
         <form key={e.id} id={`event-form-${e.id}`} action={updateEventAction} hidden>
           <input type="hidden" name="id" value={e.id} />
@@ -136,7 +136,7 @@ function GallerySection({ items }) {
   return (
     <section>
       <h2>Hackathon Galerisi</h2>
-      <table>
+      <div className="admin-table-wrap"><table>
         <thead>
           <tr><th>Tür</th><th>Kaynak</th><th>Poster (video)</th><th>Alt metin</th><th>Sıra</th><th></th></tr>
         </thead>
@@ -157,7 +157,7 @@ function GallerySection({ items }) {
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
       <h3>Yeni galeri öğesi</h3>
       <p className="admin-hint">Görsel/video dosyasını önce <code>public/images/</code> veya <code>public/videos/</code> altına ekleyip yolunu buraya yazın.</p>
       <form action={addGalleryItemAction} className="admin-add-form">
