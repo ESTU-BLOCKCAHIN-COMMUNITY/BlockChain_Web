@@ -83,7 +83,7 @@ export default function BlockchainScene() {
     (function mine() {
       var prev = ZERO_HASH;
       for (var n = 0; n < BLOCKS; n++) {
-        var payload = n < SECTION_NAMES.length ? SECTION_NAMES[n] : 'ESTU-BlockChain/' + n;
+        var payload = n < SECTION_NAMES.length ? SECTION_NAMES[n] : 'ESTU-Blockchain/' + n;
         var nonce = 0, hash = blockHash(n, prev, payload, nonce);
         while (hash.slice(0, DIFF.length) !== DIFF) { nonce++; hash = blockHash(n, prev, payload, nonce); }
         CHAIN.push({ n: n, prev: prev, payload: payload, nonce: nonce, hash: hash });

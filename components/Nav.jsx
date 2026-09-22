@@ -32,9 +32,9 @@ export default function Nav() {
   return (
     <header className="nav">
       <div className="nav-in">
-        <a className="brand" href="#ust" aria-label="ESTÜ BlockChain, başa dön" onClick={() => setOpen(false)}>
+        <a className="brand" href="#ust" aria-label="ESTÜ Blockchain, başa dön" onClick={() => setOpen(false)}>
           <Logo />
-          <span className="disp">ESTÜ BlockChain</span>
+          <span className="disp">ESTÜ Blockchain</span>
         </a>
         <nav className="links" aria-label="Ana menü">
           {LINKS.map((l) => (

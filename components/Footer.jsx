@@ -7,7 +7,7 @@ export default function Footer() {
         <div className="foot-top">
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: '12px' }}>
             <Logo />
-            <span className="disp" style={{ fontSize: '20px' }}>ESTÜ BlockChain</span>
+            <span className="disp" style={{ fontSize: '20px' }}>ESTÜ Blockchain</span>
           </span>
           <nav className="foot-links" aria-label="Alt menü">
             <a href="#hakkimizda">Hakkımızda</a>
@@ -17,7 +17,7 @@ export default function Footer() {
           </nav>
         </div>
         <div className="foot-bot">
-          <span>© 2026 ESTÜ BlockChain</span>
+          <span>© 2026 ESTÜ Blockchain</span>
           <nav className="foot-social" aria-label="Sosyal medya">
             <a href="https://www.instagram.com/estu.blockchain/" target="_blank" rel="noopener noreferrer">Instagram</a>
             <a href="https://github.com/ESTU-BLOCKCAHIN-COMMUNITY" target="_blank" rel="noopener noreferrer">GitHub</a>

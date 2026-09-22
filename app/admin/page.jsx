@@ -306,7 +306,7 @@ export default async function AdminPage({ searchParams }) {
     <div className="admin-body">
       <div className="admin-wrap">
         <header className="admin-header">
-          <h1>ESTÜ BlockChain · Yönetim</h1>
+          <h1>ESTÜ Blockchain · Yönetim</h1>
           <form action={logoutAction}><button type="submit">Çıkış yap</button></form>
         </header>
         <nav className="admin-nav">

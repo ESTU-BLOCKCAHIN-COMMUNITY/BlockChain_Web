@@ -1,4 +1,4 @@
--- ESTÜ BlockChain website schema.
+-- ESTÜ Blockchain website schema.
 -- Run once against DATABASE_URL, e.g.: psql "$DATABASE_URL" -f lib/schema.sql
 
 CREATE TABLE IF NOT EXISTS team_members (

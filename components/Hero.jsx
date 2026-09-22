@@ -4,7 +4,7 @@ export default function Hero() {
       <div className="wrap">
         <div className="col">
           <p className="eyebrow">// ESTÜ · Eskişehir Teknik Üniversitesi · Öğrenci Kulübü</p>
-          <h1 className="disp" aria-label="ESTÜ BlockChain">
+          <h1 className="disp" aria-label="ESTÜ Blockchain">
             <span className="w1" aria-hidden="true">BLOCK</span>
             <span className="w2" aria-hidden="true">CHAIN</span>
           </h1>

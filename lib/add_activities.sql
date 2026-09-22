@@ -1,4 +1,4 @@
--- ESTÜ BlockChain: "Faaliyetler" bölümünü admin'den düzenlenebilir yapan yeni tablo.
+-- ESTÜ Blockchain: "Faaliyetler" bölümünü admin'den düzenlenebilir yapan yeni tablo.
 -- Neon SQL Editor'e yapıştırıp çalıştırın: https://console.neon.tech -> ilgili proje -> SQL Editor
 
 CREATE TABLE IF NOT EXISTS activities (

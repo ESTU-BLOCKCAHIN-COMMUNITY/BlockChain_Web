@@ -1,8 +1,8 @@
 import './globals.css';
 
 export const metadata = {
-  title: 'ESTÜ BlockChain',
-  description: 'ESTÜ BlockChain: Eskişehir Teknik Üniversitesi blokzincir ve yazılım geliştirici topluluğu.',
+  title: 'ESTÜ Blockchain',
+  description: 'ESTÜ Blockchain: Eskişehir Teknik Üniversitesi blokzincir ve yazılım geliştirici topluluğu.',
 };
 
 export const viewport = {

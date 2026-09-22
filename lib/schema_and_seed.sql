@@ -1,4 +1,4 @@
--- ESTÜ BlockChain: şema + başlangıç içeriği (Neon SQL Editor'e yapıştırıp
+-- ESTÜ Blockchain: şema + başlangıç içeriği (Neon SQL Editor'e yapıştırıp
 -- tek seferde çalıştırın: https://console.neon.tech -> ilgili proje -> SQL Editor)
 
 CREATE TABLE IF NOT EXISTS team_members (
@@ -85,7 +85,7 @@ SELECT * FROM (VALUES
   ('hackathon', 'video', '/videos/hackathon-recap.mp4', '/videos/hackathon-recap-poster.jpg', 'Hackathon etkinliğinden kısa video', 0),
   ('hackathon', 'image', '/images/hackathon/hackathon-01.jpg', NULL, 'Ekip üyeleri hackathon molasında', 1),
   ('hackathon', 'image', '/images/hackathon/hackathon-02.jpg', NULL, 'Avalanche Builder Hub etkinliğinde topluluk fotoğrafı', 2),
-  ('hackathon', 'image', '/images/hackathon/hackathon-03.jpg', NULL, 'ESTÜ BlockChain ve Avalanche Developer Academy katılımcıları', 3),
+  ('hackathon', 'image', '/images/hackathon/hackathon-03.jpg', NULL, 'ESTÜ Blockchain ve Avalanche Developer Academy katılımcıları', 3),
   ('hackathon', 'image', '/images/hackathon/hackathon-04.jpg', NULL, 'CertChain proje fikri üzerinde çalışan takım', 4),
   ('hackathon', 'image', '/images/hackathon/hackathon-05.jpg', NULL, 'Takım arkadaşlarıyla ideation oturumu', 5),
   ('hackathon', 'image', '/images/hackathon/hackathon-06.jpg', NULL, 'Proje geliştirme sırasında laptop başında çalışma', 6),
@@ -105,9 +105,9 @@ WHERE NOT EXISTS (SELECT 1 FROM gallery_items WHERE activity_key = 'egitim');
 
 INSERT INTO gallery_items (activity_key, media_type, src, poster_src, alt, sort_order)
 SELECT * FROM (VALUES
-  ('soylesi', 'image', '/images/soylesi/soylesi-01.jpg', NULL, 'BlockchainX İstanbul konferansında ESTÜ BlockChain ekibi', 0),
+  ('soylesi', 'image', '/images/soylesi/soylesi-01.jpg', NULL, 'BlockchainX İstanbul konferansında ESTÜ Blockchain ekibi', 0),
   ('soylesi', 'image', '/images/soylesi/soylesi-02.jpg', NULL, 'BlockchainX İstanbul''da kulüp üyeleri', 1),
-  ('soylesi', 'image', '/images/soylesi/soylesi-03.jpg', NULL, '3. Gençlik Festivali''nde ESTÜ BlockChain standı', 2),
+  ('soylesi', 'image', '/images/soylesi/soylesi-03.jpg', NULL, '3. Gençlik Festivali''nde ESTÜ Blockchain standı', 2),
   ('soylesi', 'image', '/images/soylesi/soylesi-04.jpg', NULL, 'Google Developer Group etkinliğinde katılımcılarla grup fotoğrafı', 3),
   ('soylesi', 'image', '/images/soylesi/soylesi-05.jpg', NULL, 'Google Developer Group etkinliğinde bir sunumu dinleyen katılımcılar', 4)
 ) AS v(activity_key, media_type, src, poster_src, alt, sort_order)

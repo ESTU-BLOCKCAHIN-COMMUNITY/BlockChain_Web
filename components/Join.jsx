@@ -13,7 +13,7 @@ export default function Join() {
             <div><i>E-posta</i><span><a href="mailto:estublockchain7@gmail.com">estublockchain7@gmail.com</a></span></div>
             <div><i>Instagram</i><span><a href="https://www.instagram.com/estu.blockchain/" target="_blank" rel="noopener noreferrer">@estu.blockchain</a></span></div>
             <div><i>GitHub</i><span><a href="https://github.com/ESTU-BLOCKCAHIN-COMMUNITY" target="_blank" rel="noopener noreferrer">ESTU-BLOCKCAHIN-COMMUNITY</a></span></div>
-            <div><i>LinkedIn</i><span><a href="https://www.linkedin.com/company/estu-blockchain-club/" target="_blank" rel="noopener noreferrer">ESTÜ BlockChain Club</a></span></div>
+            <div><i>LinkedIn</i><span><a href="https://www.linkedin.com/company/estu-blockchain-club/" target="_blank" rel="noopener noreferrer">ESTÜ Blockchain Club</a></span></div>
           </div>
           <div className="btns">
             <a className="btn btn-y" href="mailto:estublockchain7@gmail.com">Bize e-posta gönder</a>

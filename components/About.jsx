@@ -33,13 +33,13 @@ export default function About() {
             üstüne kurulur.
           </p>
           <div className="code">
-            <div className="cb"><span>ESTUBlockChain.sol</span></div>
+            <div className="cb"><span>ESTUBlockchain.sol</span></div>
             <pre>
               <code
                 dangerouslySetInnerHTML={{
                   __html:
                     '<span class="c">// her etkinlik, öncekinin üstüne kurulur</span>\n' +
-                    '<span class="k">contract</span> <span class="t">ESTUBlockChain</span> {\n' +
+                    '<span class="k">contract</span> <span class="t">ESTUBlockchain</span> {\n' +
                     '    <span class="k">function</span> <span class="f">ogren</span>()  <span class="k">public</span> { <span class="c">/* atölyeler */</span> }\n' +
                     '    <span class="k">function</span> <span class="f">uret</span>()   <span class="k">public</span> { <span class="c">/* projeler, hackathonlar */</span> }\n' +
                     '    <span class="k">function</span> <span class="f">paylas</span>() <span class="k">public</span> { <span class="c">/* açık kaynak, söyleşiler */</span> }\n' +

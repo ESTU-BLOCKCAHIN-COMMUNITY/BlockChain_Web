@@ -1,6 +1,6 @@
-# ESTÜ BlockChain
+# ESTÜ Blockchain
 
-Eskişehir Teknik Üniversitesi BlockChain öğrenci kulübü için Next.js (App Router) tabanlı tanıtım sitesi. Ekip, etkinlikler ve hackathon galerisi bir Postgres veritabanından okunur ve `/admin` üzerinden şifreyle korunan bir panelden düzenlenebilir.
+Eskişehir Teknik Üniversitesi Blockchain öğrenci kulübü için Next.js (App Router) tabanlı tanıtım sitesi. Ekip, etkinlikler ve hackathon galerisi bir Postgres veritabanından okunur ve `/admin` üzerinden şifreyle korunan bir panelden düzenlenebilir.
 
 ## Geliştirme
 
