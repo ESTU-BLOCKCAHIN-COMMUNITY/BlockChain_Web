@@ -1,9 +1,12 @@
-import { getActivities, getGalleryItems } from '../lib/content';
+import Image from 'next/image';
+import { getActivities, getAllGalleryItems } from '../lib/content';
 import GalleryVideo from './GalleryVideo';
 
-async function Gallery({ activityKey }) {
-  const items = await getGalleryItems(activityKey);
-  if (!items.length) return null;
+// gallery is a 3-col grid inside a ~1100px column on desktop, 2-col on mobile
+const GALLERY_SIZES = '(max-width: 899px) 50vw, 360px';
+
+function Gallery({ activityKey, items }) {
+  if (!items?.length) return null;
 
   return (
     <div className="gallery" aria-label={`${activityKey} etkinliklerinden kareler`}>
@@ -15,7 +18,7 @@ async function Gallery({ activityKey }) {
           </div>
         ) : (
           <div className="gallery-item" key={item.id}>
-            <img src={item.src} alt={item.alt} loading="lazy" />
+            <Image src={item.src} alt={item.alt || ''} fill sizes={GALLERY_SIZES} />
             <span className="gallery-cap">{item.alt}</span>
           </div>
         )
@@ -25,7 +28,7 @@ async function Gallery({ activityKey }) {
 }
 
 export default async function Activities() {
-  const items = await getActivities();
+  const [items, galleries] = await Promise.all([getActivities(), getAllGalleryItems()]);
 
   return (
     <section id="faaliyetler" className="sec sec-ground2" data-scene="ground">
@@ -43,7 +46,9 @@ export default async function Activities() {
                     {item.featured && <span className="chip-featured">Öne çıkan</span>}
                   </h3>
                   <p>{item.description}</p>
-                  {item.gallery_key && <Gallery activityKey={item.gallery_key} />}
+                  {item.gallery_key && (
+                    <Gallery activityKey={item.gallery_key} items={galleries[item.gallery_key]} />
+                  )}
                 </div>
               </div>
             ))}

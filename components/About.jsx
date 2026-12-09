@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { getCommunities } from '../lib/content';
 
 async function Communities() {
@@ -12,7 +13,7 @@ async function Communities() {
           <p>{c.description || '[Açıklama]'}</p>
           <div className="community-lead">
             <div className="community-avatar">
-              {c.lead_photo_url ? <img src={c.lead_photo_url} alt={c.lead_name || c.name} /> : null}
+              {c.lead_photo_url ? <Image src={c.lead_photo_url} alt={c.lead_name || c.name || ''} width={72} height={72} /> : null}
             </div>
             <span>{c.lead_name || '[Ad Soyad]'}</span>
           </div>
