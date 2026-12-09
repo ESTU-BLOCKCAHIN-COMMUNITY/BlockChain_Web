@@ -1,6 +1,6 @@
 import { cookies } from 'next/headers';
 import { verifySessionToken, ADMIN_COOKIE_NAME } from '../../lib/auth';
-import { getTeamMembers, getEvents, getGalleryItems, getCommunities, getActivities } from '../../lib/content';
+import { getTeamMembers, getEvents, getAllGalleryItems, getCommunities, getActivities } from '../../lib/content';
 import UploadField from './UploadField';
 import {
   loginAction,
@@ -142,6 +142,7 @@ function EventsSection({ events }) {
   return (
     <section id="etkinlikler-yon">
       <h2>Etkinlikler <span className="admin-count">{events.length}</span></h2>
+      <p className="admin-hint">Tarihi geçen etkinlikler sitede otomatik olarak “Geçmiş bloklar” altına iner. Galeri anahtarı verilirse aşağıda o anahtar için bir galeri bölümü açılır ve görseller etkinliğin altında gösterilir.</p>
       <div className="admin-cards">
         {events.map((e) => (
           <div className="admin-card" key={e.id}>
@@ -153,6 +154,7 @@ function EventsSection({ events }) {
               <label>Konum<input name="location" defaultValue={e.location} /></label>
               <label>Tarih<input name="eventDate" type="date" defaultValue={e.event_date ? String(e.event_date).slice(0, 10) : ''} /></label>
               <label className="admin-field-narrow">Sıra<input name="sortOrder" type="number" defaultValue={e.sort_order} /></label>
+              <label>Galeri anahtarı<input name="galleryKey" defaultValue={e.gallery_key || ''} placeholder="geçmiş etkinlik görselleri için" /></label>
               <label className="admin-checkbox-field"><input name="isNext" type="checkbox" defaultChecked={e.is_next} /> Sıradaki etkinlik</label>
               <div className="admin-card-actions">
                 <button type="submit">Kaydet</button>
@@ -170,6 +172,7 @@ function EventsSection({ events }) {
             <label>Konum<input name="location" /></label>
             <label>Tarih<input name="eventDate" type="date" /></label>
             <label className="admin-field-narrow">Sıra<input name="sortOrder" type="number" defaultValue={0} /></label>
+            <label>Galeri anahtarı<input name="galleryKey" placeholder="geçmiş etkinlik görselleri için" /></label>
             <label className="admin-checkbox-field"><input name="isNext" type="checkbox" /> Sıradaki etkinlik</label>
             <div className="admin-card-actions">
               <button type="submit">Ekle</button>
@@ -292,15 +295,27 @@ export default async function AdminPage({ searchParams }) {
     );
   }
 
-  const [members, events, hackathonItems, egitimItems, soylesiItems, communities, activities] = await Promise.all([
+  const [members, events, galleries, communities, activities] = await Promise.all([
     getTeamMembers(),
     getEvents(),
-    getGalleryItems('hackathon'),
-    getGalleryItems('egitim'),
-    getGalleryItems('soylesi'),
+    getAllGalleryItems(),
     getCommunities(),
     getActivities(),
   ]);
+
+  // Every gallery key in use (built-in ones, activities, events) gets a section.
+  const GALLERY_TITLES = { egitim: 'Eğitim Galerisi', hackathon: 'Hackathon Galerisi', soylesi: 'Söyleşi & Mentorluk Galerisi' };
+  const galleryKeys = [...new Set([
+    ...Object.keys(GALLERY_TITLES),
+    ...activities.map((a) => a.gallery_key),
+    ...events.map((e) => e.gallery_key),
+    ...Object.keys(galleries),
+  ].filter(Boolean))];
+  const galleryTitle = (key) => {
+    if (GALLERY_TITLES[key]) return GALLERY_TITLES[key];
+    const ev = events.find((e) => e.gallery_key === key);
+    return `${ev ? ev.title : key} Galerisi`;
+  };
 
   return (
     <div className="admin-body">
@@ -314,17 +329,17 @@ export default async function AdminPage({ searchParams }) {
           <a href="#topluluklar-yon">Topluluklar</a>
           <a href="#etkinlikler-yon">Etkinlikler</a>
           <a href="#faaliyetler-yon">Faaliyetler</a>
-          <a href="#egitim-galeri-yon">Eğitim Galerisi</a>
-          <a href="#hackathon-galeri-yon">Hackathon Galerisi</a>
-          <a href="#soylesi-galeri-yon">Söyleşi Galerisi</a>
+          {galleryKeys.map((key) => (
+            <a key={key} href={`#${key}-galeri-yon`}>{galleryTitle(key)}</a>
+          ))}
         </nav>
         <TeamSection members={members} />
         <CommunitiesSection communities={communities} />
         <EventsSection events={events} />
         <ActivitiesSection activities={activities} />
-        <GallerySection id="egitim-galeri-yon" title="Eğitim Galerisi" activityKey="egitim" items={egitimItems} />
-        <GallerySection id="hackathon-galeri-yon" title="Hackathon Galerisi" activityKey="hackathon" items={hackathonItems} />
-        <GallerySection id="soylesi-galeri-yon" title="Söyleşi & Mentorluk Galerisi" activityKey="soylesi" items={soylesiItems} />
+        {galleryKeys.map((key) => (
+          <GallerySection key={key} id={`${key}-galeri-yon`} title={galleryTitle(key)} activityKey={key} items={galleries[key] || []} />
+        ))}
       </div>
     </div>
   );

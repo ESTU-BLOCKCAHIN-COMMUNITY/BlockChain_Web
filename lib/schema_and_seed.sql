@@ -18,6 +18,7 @@ CREATE TABLE IF NOT EXISTS events (
   location TEXT NOT NULL,
   event_date DATE,
   is_next BOOLEAN NOT NULL DEFAULT false,
+  gallery_key TEXT,
   sort_order INTEGER NOT NULL DEFAULT 0,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );

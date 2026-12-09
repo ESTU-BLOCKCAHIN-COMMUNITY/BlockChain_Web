@@ -84,6 +84,7 @@ export async function addEventAction(formData) {
     location: formData.get('location'),
     eventDate: formData.get('eventDate') || null,
     isNext: formData.get('isNext') === 'on',
+    galleryKey: (formData.get('galleryKey') || '').trim() || null,
     sortOrder: Number(formData.get('sortOrder') || 0),
   });
   refresh();
@@ -98,6 +99,7 @@ export async function updateEventAction(formData) {
     location: formData.get('location'),
     eventDate: formData.get('eventDate') || null,
     isNext: formData.get('isNext') === 'on',
+    galleryKey: (formData.get('galleryKey') || '').trim() || null,
     sortOrder: Number(formData.get('sortOrder') || 0),
   });
   refresh();

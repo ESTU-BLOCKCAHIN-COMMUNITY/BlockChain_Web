@@ -157,6 +157,15 @@ h2{margin:14px 0 0;font-size:clamp(40px,5.2vw,72px);line-height:1}
 .ev .more{font-weight:600;color:var(--label);min-height:44px;display:inline-flex;align-items:center}
 .ev.next .more{color:var(--ink)}
 .vl{display:flex;align-items:center;height:44px;padding-left:38px;color:var(--on-ground)}
+.ev-empty{margin:24px 0 0;color:var(--muted)}
+.ev-past-label{margin-top:56px}
+.chain-past{margin-top:18px;display:flex;flex-direction:column;gap:20px}
+.ev-past{border:1px solid var(--line);border-radius:10px;padding:20px 18px}
+.ev-past .top{color:var(--label)}
+/* swipeable slide strip; bleeds to the card edge so it reads as scrollable */
+.ev-strip{display:flex;gap:10px;margin:2px -18px -4px;padding:0 18px 6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 18px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.ev-slide{flex:0 0 62%;max-width:260px;aspect-ratio:4/5;scroll-snap-align:start;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--ground)}
+.ev-slide img{width:100%;height:100%;object-fit:cover;display:block}
 
 /* TEAM */
 .team{margin-top:40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -236,6 +245,9 @@ h2{margin:14px 0 0;font-size:clamp(40px,5.2vw,72px);line-height:1}
   .rail{display:flex}
   .team{grid-template-columns:repeat(3,minmax(0,1fr))}
   .team b{font-size:19px}
+  .ev-past{padding:24px 26px}
+  .ev-strip{margin:2px -26px -4px;padding:0 26px 6px;scroll-padding:0 26px}
+  .ev-slide{flex-basis:220px}
   .hud{right:clamp(16px,2vw,28px);bottom:18px;max-width:none;font-size:12px}
   .hudctl{right:clamp(16px,2vw,28px);bottom:122px}
   .hudfix{font-size:12px;padding:8px 12px;min-height:36px}
