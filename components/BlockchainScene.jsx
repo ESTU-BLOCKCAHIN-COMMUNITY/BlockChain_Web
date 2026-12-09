@@ -763,7 +763,7 @@ export default function BlockchainScene() {
       <canvas id="gl" aria-hidden="true"></canvas>
       <div className="pbar" id="pbar" aria-hidden="true"></div>
       <div className="hud" aria-hidden="true">
-        <div><b id="hudBlk">blok #000</b> · <span id="hudHash">0x0000…0000</span></div>
+        <div><b id="hudBlk">blok #000</b><span className="hud-sep"> · </span><span id="hudHash">0x0000…0000</span></div>
         <div id="hudPrev">↳ önceki 0x0000…0000</div>
         <div id="hudVerify">nonce 0 · doğrulanıyor…</div>
         <div id="hudHint">↯ bir bloğa tıkla: veriyi değiştir, zinciri boz</div>
