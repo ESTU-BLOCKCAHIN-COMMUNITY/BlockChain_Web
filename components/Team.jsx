@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { getTeamMembers } from '../lib/content';
 
 export default async function Team() {
@@ -13,7 +14,7 @@ export default async function Team() {
             {members.map((m) => (
               <div key={m.id}>
                 <div className="ph">
-                  {m.photo_url ? <img src={m.photo_url} alt={m.name || m.role} /> : '[Fotoğraf]'}
+                  {m.photo_url ? <Image src={m.photo_url} alt={m.name || m.role || ''} width={600} height={450} sizes="(max-width: 899px) 100vw, 400px" /> : '[Fotoğraf]'}
                 </div>
                 <b>{m.name || '[Ad Soyad]'}</b>
                 <span>{m.role}</span>

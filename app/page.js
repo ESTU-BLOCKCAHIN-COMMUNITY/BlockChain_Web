@@ -9,7 +9,10 @@ import Team from '../components/Team';
 import Join from '../components/Join';
 import Footer from '../components/Footer';
 
-export const dynamic = 'force-dynamic';
+// Statically rendered and cached; admin actions call revalidatePath('/') so
+// edits show up immediately, and the hourly revalidate is just a safety net.
+// This keeps the database off the hot path for every visitor.
+export const revalidate = 3600;
 
 export default function Home() {
   return (
