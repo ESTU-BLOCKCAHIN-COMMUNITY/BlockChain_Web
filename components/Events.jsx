@@ -18,6 +18,7 @@ function formatDate(d) {
 }
 
 function EventCard({ event }) {
+  const details = [event.event_type, event.location].filter(Boolean).join(' · ');
   return (
     <div className={event.is_next ? 'ev next' : 'ev'}>
       <div className="top">
@@ -26,7 +27,7 @@ function EventCard({ event }) {
       </div>
       <div>
         <h3>{event.title}</h3>
-        <p>{event.event_type} · {event.location}</p>
+        {details && <p>{details}</p>}
       </div>
       <a className="more" href="#katil">Detaylar →</a>
     </div>
