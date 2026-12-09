@@ -14,7 +14,7 @@ export default async function Team() {
             {members.map((m) => (
               <div key={m.id}>
                 <div className="ph">
-                  {m.photo_url ? <Image src={m.photo_url} alt={m.name || m.role || ''} width={600} height={450} sizes="(max-width: 899px) 100vw, 400px" /> : '[Fotoğraf]'}
+                  {m.photo_url ? <Image src={m.photo_url} alt={m.name || m.role || ''} width={480} height={600} sizes="(max-width: 899px) 50vw, 300px" /> : '[Fotoğraf]'}
                 </div>
                 <b>{m.name || '[Ad Soyad]'}</b>
                 <span>{m.role}</span>

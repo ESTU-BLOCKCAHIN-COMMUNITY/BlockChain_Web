@@ -159,10 +159,10 @@ h2{margin:14px 0 0;font-size:clamp(40px,5.2vw,72px);line-height:1}
 .vl{display:flex;align-items:center;height:44px;padding-left:38px;color:var(--on-ground)}
 
 /* TEAM */
-.team{margin-top:40px;display:grid;grid-template-columns:1fr;gap:20px}
-.ph{aspect-ratio:4/3;background:var(--card);border:1px solid var(--line);color:var(--hi);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono),'JetBrains Mono',ui-monospace,monospace;font-size:13px;overflow:hidden}
+.team{margin-top:40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ph{aspect-ratio:4/5;background:var(--card);border:1px solid var(--line);color:var(--hi);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono),'JetBrains Mono',ui-monospace,monospace;font-size:13px;overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
-.team b{display:block;margin-top:14px;font-family:var(--font-archivo),'Archivo',sans-serif;font-weight:800;font-stretch:112%;font-size:22px;letter-spacing:-.01em}
+.team b{display:block;margin-top:12px;font-size:18px;font-family:var(--font-archivo),'Archivo',sans-serif;font-weight:800;font-stretch:112%;letter-spacing:-.01em}
 .team span{color:var(--muted);font-size:15px}
 
 /* JOIN */
@@ -215,7 +215,9 @@ h2{margin:14px 0 0;font-size:clamp(40px,5.2vw,72px);line-height:1}
 
 /* ---------- small tablets (two-up cards) ---------- */
 @media (min-width:481px){
-  .team,.communities{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .communities{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .team{gap:20px}
+  .team b{font-size:22px}
 }
 
 /* ---------- desktop ---------- */
@@ -232,6 +234,8 @@ h2{margin:14px 0 0;font-size:clamp(40px,5.2vw,72px);line-height:1}
   .row-featured{padding:26px clamp(16px,3vw,28px)}
   .gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
   .rail{display:flex}
+  .team{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .team b{font-size:19px}
   .hud{right:clamp(16px,2vw,28px);bottom:18px;max-width:none;font-size:12px}
   .hudctl{right:clamp(16px,2vw,28px);bottom:122px}
   .hudfix{font-size:12px;padding:8px 12px;min-height:36px}
