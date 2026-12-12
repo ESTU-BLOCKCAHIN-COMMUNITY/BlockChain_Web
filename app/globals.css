@@ -160,6 +160,9 @@ h2{margin:14px 0 0;font-size:clamp(40px,5.2vw,72px);line-height:1}
 .ev h3{margin:0;font-family:var(--font-archivo),'Archivo',sans-serif;font-weight:800;font-stretch:112%;font-size:clamp(24px,2.6vw,32px);line-height:1.05;letter-spacing:-.02em}
 .ev p{margin:6px 0 0;color:var(--muted)}
 .ev.next p{color:#23414B}
+.ev-perks{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px;line-height:1.4}
+.ev-perks li{padding-left:16px;position:relative}
+.ev-perks li::before{content:'';position:absolute;left:0;top:.55em;width:7px;height:7px;background:currentColor}
 .ev .more{font-weight:600;color:var(--label);min-height:44px;display:inline-flex;align-items:center}
 .ev.next .more{color:var(--ink)}
 .vl{display:flex;align-items:center;height:44px;padding-left:38px;color:var(--on-ground)}

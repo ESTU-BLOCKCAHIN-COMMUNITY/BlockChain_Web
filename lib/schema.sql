@@ -19,9 +19,15 @@ CREATE TABLE IF NOT EXISTS events (
   event_date DATE,
   is_next BOOLEAN NOT NULL DEFAULT false,
   gallery_key TEXT,
+  highlights TEXT NOT NULL DEFAULT '',
+  register_url TEXT,
   sort_order INTEGER NOT NULL DEFAULT 0,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+-- for databases created before these columns existed
+ALTER TABLE events ADD COLUMN IF NOT EXISTS highlights TEXT NOT NULL DEFAULT '';
+ALTER TABLE events ADD COLUMN IF NOT EXISTS register_url TEXT;
 
 CREATE TABLE IF NOT EXISTS communities (
   id SERIAL PRIMARY KEY,

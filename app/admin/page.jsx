@@ -155,6 +155,8 @@ function EventsSection({ events }) {
               <label>Tarih<input name="eventDate" type="date" defaultValue={e.event_date ? String(e.event_date).slice(0, 10) : ''} /></label>
               <label className="admin-field-narrow">Sıra<input name="sortOrder" type="number" defaultValue={e.sort_order} /></label>
               <label>Galeri anahtarı<input name="galleryKey" defaultValue={e.gallery_key || ''} placeholder="geçmiş etkinlik görselleri için" /></label>
+              <label>Kayıt linki<input name="registerUrl" type="url" defaultValue={e.register_url || ''} placeholder="https://luma.com/..." /></label>
+              <label>Öne çıkanlar<textarea name="highlights" rows={4} defaultValue={e.highlights || ''} placeholder="her satıra bir madde" /></label>
               <label className="admin-checkbox-field"><input name="isNext" type="checkbox" defaultChecked={e.is_next} /> Sıradaki etkinlik</label>
               <div className="admin-card-actions">
                 <button type="submit">Kaydet</button>
@@ -173,6 +175,8 @@ function EventsSection({ events }) {
             <label>Tarih<input name="eventDate" type="date" /></label>
             <label className="admin-field-narrow">Sıra<input name="sortOrder" type="number" defaultValue={0} /></label>
             <label>Galeri anahtarı<input name="galleryKey" placeholder="geçmiş etkinlik görselleri için" /></label>
+            <label>Kayıt linki<input name="registerUrl" type="url" placeholder="https://luma.com/..." /></label>
+            <label>Öne çıkanlar<textarea name="highlights" rows={4} placeholder="her satıra bir madde" /></label>
             <label className="admin-checkbox-field"><input name="isNext" type="checkbox" /> Sıradaki etkinlik</label>
             <div className="admin-card-actions">
               <button type="submit">Ekle</button>

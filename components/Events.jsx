@@ -36,8 +36,13 @@ function details(event) {
   return [event.event_type, event.location].filter(Boolean).join(' · ');
 }
 
+function highlightLines(event) {
+  return (event.highlights || '').split('\n').map((l) => l.trim()).filter(Boolean);
+}
+
 function EventCard({ event }) {
   const info = details(event);
+  const perks = highlightLines(event);
   return (
     <div className={event.is_next ? 'ev next' : 'ev'}>
       <div className="top">
@@ -48,7 +53,16 @@ function EventCard({ event }) {
         <h3>{event.title}</h3>
         {info && <p>{info}</p>}
       </div>
-      <a className="more" href="#katil">Detaylar →</a>
+      {perks.length > 0 && (
+        <ul className="ev-perks">
+          {perks.map((line) => <li key={line}>{line}</li>)}
+        </ul>
+      )}
+      {event.register_url ? (
+        <a className="more" href={event.register_url} target="_blank" rel="noopener noreferrer">Kayıt ol →</a>
+      ) : (
+        <a className="more" href="#katil">Detaylar →</a>
+      )}
     </div>
   );
 }

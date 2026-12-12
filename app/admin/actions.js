@@ -30,6 +30,18 @@ async function requireAdmin() {
   }
 }
 
+// rendered as an href on the public site: only allow plain http(s) links
+function cleanUrl(value) {
+  const raw = String(value || '').trim();
+  if (!raw) return null;
+  try {
+    const url = new URL(raw);
+    return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
 // gallery keys are used as lookup keys and in URLs/ids; keep them boring
 function cleanGalleryKey(value) {
   const key = String(value || '').trim().toLowerCase();
@@ -108,6 +120,8 @@ export async function addEventAction(formData) {
     eventDate: formData.get('eventDate') || null,
     isNext: formData.get('isNext') === 'on',
     galleryKey: cleanGalleryKey(formData.get('galleryKey')),
+    highlights: String(formData.get('highlights') || '').trim(),
+    registerUrl: cleanUrl(formData.get('registerUrl')),
     sortOrder: Number(formData.get('sortOrder') || 0),
   });
   refresh();
@@ -124,6 +138,8 @@ export async function updateEventAction(formData) {
     eventDate: formData.get('eventDate') || null,
     isNext: formData.get('isNext') === 'on',
     galleryKey: cleanGalleryKey(formData.get('galleryKey')),
+    highlights: String(formData.get('highlights') || '').trim(),
+    registerUrl: cleanUrl(formData.get('registerUrl')),
     sortOrder: Number(formData.get('sortOrder') || 0),
   });
   refresh();
