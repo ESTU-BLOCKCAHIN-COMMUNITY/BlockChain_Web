@@ -17,7 +17,7 @@ ALTER TABLE events ADD COLUMN IF NOT EXISTS register_url TEXT;
 
 UPDATE events
 SET title = 'Güvenlik Teknolojileri Meetup''ı × Zcash Türkiye Kampüs',
-    event_type = 'Meetup · 18.00 · Konuşmacı: Batuhan Yıldırım (Zcash Community Grants)',
+    event_type = 'Meetup · 18.00 · Konuşmacı: Batuhan Yıldırım (Zcash Türkiye)',
     location = 'Nevada Cafe, Eskişehir',
     highlights = E'Toplam 5.000 TL''ye varan ödüllü Kahoot yarışması\nKatılan herkese istediği kahve bizden\nİsteyenlere 5 $ değerinde Zcash hediye\nKontenjan sınırlı',
     register_url = 'https://luma.com/lc1ov2aj'
